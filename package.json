@@ -5,7 +5,9 @@
   "main": "main.js",
   "scripts": {
     "test": "TZ=Asia/Seoul ELECTRON_RUN_AS_NODE=1 electron test/run.js",
-    "start": "electron ."
+    "start": "electron .",
+    "dist:win": "electron-builder --win portable --x64",
+    "dist:mac": "electron-builder --mac dmg --arm64 --x64"
   },
   "keywords": [],
   "author": "",
@@ -19,6 +21,35 @@
     "better-sqlite3": "^13.2.0"
   },
   "allowScripts": {
-    "better-sqlite3@13.2.0": true
+    "better-sqlite3@13.2.0": true,
+    "electron-winstaller@5.4.0": true
+  },
+  "build": {
+    "appId": "kr.campus-english.app",
+    "productName": "Campus English",
+    "artifactName": "CampusEnglish-${version}-${arch}.${ext}",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**",
+      "renderer/**",
+      "data/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "portable": {
+      "artifactName": "CampusEnglish-${version}-portable.exe",
+      "requestExecutionLevel": "user"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.education",
+      "identity": null
+    },
+    "dmg": {
+      "artifactName": "CampusEnglish-${version}-mac-${arch}.dmg"
+    }
   }
 }

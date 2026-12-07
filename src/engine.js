@@ -206,7 +206,72 @@ function finishReview(db, result, now = new Date()) {
   return { xp, ...getStats(db, localDate(now)) };
 }
 
+// ---------- Settings ----------
+const GOAL_CHOICES = [5, 10, 15];
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+// dailyGoalMinutes is null until onboarding picks one; reminderTime null = no reminder.
+function getSettings(db) {
+  const get = (key) => db.prepare('SELECT value FROM settings WHERE key = ?').pluck().get(key) ?? null;
+  const goal = get('daily_goal_minutes');
+  return { dailyGoalMinutes: goal === null ? null : Number(goal), reminderTime: get('reminder_time') };
+}
+
+// Values come from the renderer: only known keys with valid values are stored.
+function setSettings(db, { dailyGoalMinutes, reminderTime } = {}) {
+  const put = db.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value');
+  if (dailyGoalMinutes !== undefined) {
+    if (!GOAL_CHOICES.includes(dailyGoalMinutes)) throw new Error('invalid daily goal');
+    put.run('daily_goal_minutes', String(dailyGoalMinutes));
+  }
+  if (reminderTime !== undefined) {
+    if (reminderTime === null) db.prepare("DELETE FROM settings WHERE key = 'reminder_time'").run();
+    else if (TIME_RE.test(reminderTime)) put.run('reminder_time', reminderTime);
+    else throw new Error('invalid reminder time');
+  }
+  return getSettings(db);
+}
+
+// Study history only. Content, settings and the report flags stay.
+function resetProgress(db) {
+  db.transaction(() => {
+    for (const t of ['attempts', 'lesson_results', 'review_results', 'review_queue']) db.prepare(`DELETE FROM ${t}`).run();
+  })();
+}
+
+// Reminder: once a day, at or after the set time, only if nothing was studied that day.
+// `time` is the local 'HH:MM' now; `notifiedDay` is the day a reminder was last sent.
+function reminderDue(db, { today, time, notifiedDay }) {
+  const { reminderTime } = getSettings(db);
+  if (!reminderTime || time < reminderTime || notifiedDay === today) return false;
+  return db.prepare("SELECT count(*) FROM sessions WHERE date(finished_at, 'localtime') = ?").pluck().get(today) === 0;
+}
+
+// ---------- Stats screen ----------
+// XP and study days come from `sessions` (lessons + reviews), the same source as the streak.
+function getStatsDetail(db, today = localDate()) {
+  // 40 days back covers both the last 7 days and the whole current month.
+  const xpByDay = new Map(db.prepare(`SELECT date(finished_at, 'localtime') day, SUM(xp) xp FROM sessions
+                                      WHERE date(finished_at, 'localtime') BETWEEN ? AND ? GROUP BY day`)
+    .all(addDays(today, -40), today).map((r) => [r.day, r.xp]));
+  const monthStart = `${today.slice(0, 8)}01`;
+  const days = [];
+  for (let d = monthStart; d.slice(0, 7) === today.slice(0, 7); d = addDays(d, 1)) days.push(d);
+  // Every attempt counts, retries included: it is how often the type is answered right.
+  const types = db.prepare(`SELECT q.type, count(*) total, SUM(a.is_correct) correct
+                            FROM attempts a JOIN questions q ON q.id = a.question_id GROUP BY q.type`).all();
+  const byType = new Map(types.map((t) => [t.type, t]));
+  return {
+    today,
+    week: [6, 5, 4, 3, 2, 1, 0].map((n) => addDays(today, -n)).map((day) => ({ day, xp: xpByDay.get(day) ?? 0 })),
+    types: ['meaning', 'word_order', 'fill_blank', 'dictation', 'translate']
+      .map((type) => ({ type, total: byType.get(type)?.total ?? 0, correct: byType.get(type)?.correct ?? 0 })),
+    month: days.map((day) => ({ day, studied: xpByDay.has(day) })), // a 0-XP session still has a row: it counts
+  };
+}
+
 module.exports = {
   localDate, addDays, readSeed, syncSeed, getPath, getStats, getLessonQuestions, getReviewQuestions,
   submitAnswer, finishLesson, finishReview, streakFrom,
+  getSettings, setSettings, resetProgress, reminderDue, getStatsDetail, utcStamp,
 };

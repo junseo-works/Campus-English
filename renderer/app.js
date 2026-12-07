@@ -68,21 +68,22 @@ const WEEKDAY = '일월화수목금토';
 // ---------- Home ----------
 const MENU = [['home', '홈'], ['review', '복습'], ['stats', '통계'], ['settings', '설정']];
 
-function menuItem(key, label, s) {
-  if (key === 'home') return h('button', { class: 'menu-item', 'aria-current': 'page', onclick: showHome }, icon(key, 20), label);
-  if (key === 'review') {
-    return s.reviewDue > 0
-      ? h('button', { class: 'menu-item', onclick: startReview }, icon(key, 20), label,
-        h('span', { class: 'menu-badge' }, h('span', { class: 'sr-only' }, '오늘 '), `${s.reviewDue}`, h('span', { class: 'sr-only' }, '문제')))
-      : h('button', { class: 'menu-item', disabled: true, title: '오늘 복습할 문제가 없어요' }, icon(key, 20), label);
+const GO = { home: () => showHome(), stats: () => showStats(), settings: () => showSettings() };
+
+function menuItem(key, label, s, current) {
+  if (key !== 'review') {
+    return h('button', { class: 'menu-item', 'aria-current': key === current ? 'page' : false, onclick: GO[key] }, icon(key, 20), label);
   }
-  return h('button', { class: 'menu-item', disabled: true, title: '준비 중' }, icon(key, 20), label);
+  return s.reviewDue > 0
+    ? h('button', { class: 'menu-item', onclick: startReview }, icon(key, 20), label,
+      h('span', { class: 'menu-badge' }, h('span', { class: 'sr-only' }, '오늘 '), `${s.reviewDue}`, h('span', { class: 'sr-only' }, '문제')))
+    : h('button', { class: 'menu-item', disabled: true, title: '오늘 복습할 문제가 없어요' }, icon(key, 20), label);
 }
 
-function sidebar(s) {
+function sidebar(s, current) {
   return h('nav', { class: 'sidebar', 'aria-label': '주 메뉴' },
     h('div', { class: 'logo' }, h('div', { class: 'logo-mark', 'aria-hidden': 'true' }, 'CE'), h('div', { class: 'logo-name' }, '캠퍼스 잉글리시')),
-    h('div', { class: 'menu' }, MENU.map(([key, label]) => menuItem(key, label, s))),
+    h('div', { class: 'menu' }, MENU.map(([key, label]) => menuItem(key, label, s, current))),
   );
 }
 
@@ -207,7 +208,7 @@ async function showHome() {
   const current = units.flatMap((u) => u.lessons).find((l) => l.unlocked && !l.done);
   show('ground',
     h('div', { class: 'shell' },
-      sidebar(s),
+      sidebar(s, 'home'),
       h('main', { class: 'home' },
         h('header', {},
           h('p', { class: 'date' }, localDay(s.today).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'long' }),
@@ -422,4 +423,136 @@ function reviewNote({ next, done, reset }) {
   return h('p', {}, parts.join(' '));
 }
 
-showHome();
+// ---------- Pages with the sidebar: stats, settings ----------
+function page(current, s, title, ...body) {
+  show('ground',
+    h('div', { class: 'shell' },
+      sidebar(s, current),
+      h('main', { class: 'home' }, h('header', {}, h('h1', { class: 'title' }, title)), ...body)));
+}
+
+const panel = (label, ...children) =>
+  h('section', { class: 'card', 'aria-label': label }, h('h2', { class: 'panel-title' }, label), ...children);
+
+async function showStats() {
+  const [s, d] = await Promise.all([window.api.getStats(), window.api.getStatsDetail()]);
+  const weekXp = d.week.reduce((sum, x) => sum + x.xp, 0);
+  const top = Math.max(10, ...d.week.map((x) => x.xp));
+  const studiedDays = d.month.filter((x) => x.studied).length;
+  const first = localDay(d.month[0].day);
+
+  page('stats', s, '통계',
+    h('div', { class: 'panels' },
+      panel('최근 7일 XP',
+        h('p', { class: 'card-label' }, `합계 ${weekXp} XP`),
+        h('ul', { class: 'xp-chart' }, d.week.map((x, i) => h('li', { class: 'xp-col' },
+          h('span', { class: 'xp-value', 'aria-hidden': 'true' }, x.xp ? `${x.xp}` : ''),
+          h('div', { class: 'xp-bar', style: { height: `${Math.max(4, Math.round((x.xp / top) * 160))}px` }, 'aria-hidden': 'true' }),
+          h('span', { class: i === 6 ? 'week-day today' : 'week-day', 'aria-hidden': 'true' }, i === 6 ? '오늘' : WEEKDAY[localDay(x.day).getDay()]),
+          h('span', { class: 'sr-only' }, `${monthDay(x.day)} ${x.xp} XP`))))),
+      panel('문제 유형별 정답률',
+        h('p', { class: 'card-label' }, '지금까지 낸 모든 답(다시 푼 문제 포함) 기준이에요.'),
+        h('ul', { class: 'type-list' }, d.types.map((t) => {
+          const pct = t.total ? Math.round((t.correct / t.total) * 100) : 0;
+          return h('li', { class: 'type-stat' },
+            h('div', { class: 'card-row' },
+              h('span', { class: 'type-name' }, TYPE[t.type][0]),
+              h('span', { class: 'card-label' }, t.total ? `${pct}% · ${t.total}번 중 ${t.correct}번` : '아직 기록 없음')),
+            h('div', { class: 'bar', 'aria-hidden': 'true' }, h('div', { class: 'bar-fill', style: { width: `${pct}%` } })));
+        }))),
+      panel(`${first.getMonth() + 1}월 학습 달력`,
+        h('p', { class: 'card-label' }, `이번 달 ${studiedDays}일 공부했어요.`),
+        h('div', { class: 'calendar' },
+          [...WEEKDAY].map((w) => h('span', { class: 'cal-head', 'aria-hidden': 'true' }, w)),
+          Array.from({ length: first.getDay() }, () => h('span', { 'aria-hidden': 'true' })),
+          d.month.map((x) => h('span', { class: `cal-day${x.studied ? ' on' : ''}${x.day === d.today ? ' today' : ''}` },
+            `${Number(x.day.slice(8))}`, h('span', { class: 'sr-only' }, x.studied ? '일 공부함' : '일')))))));
+}
+
+const GOALS = [[5, '가볍게'], [10, '꾸준히'], [15, '집중해서']];
+
+// Shared by onboarding and settings: three buttons acting as one choice (aria-pressed).
+function goalPicker(selected, onPick) {
+  const buttons = GOALS.map(([m, note]) => h('button', {
+    class: 'goal-option', 'aria-pressed': String(m === selected),
+    onclick: () => { buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(GOALS[i][0] === m))); onPick(m); },
+  }, h('span', { class: 'goal-min' }, `${m}분`), h('span', { class: 'card-label' }, note)));
+  return h('div', { class: 'goal-options', role: 'group', 'aria-label': '하루 목표' }, buttons);
+}
+
+async function showSettings() {
+  const [s, set] = await Promise.all([window.api.getStats(), window.api.getSettings()]);
+  const status = h('p', { class: 'save-status', role: 'status' });
+  const saved = (msg) => { status.textContent = msg; };
+
+  const on = h('input', { type: 'checkbox', id: 'remind-on', checked: !!set.reminderTime });
+  const time = h('input', { type: 'time', class: 'time-input', value: set.reminderTime ?? '20:00', disabled: !set.reminderTime, 'aria-label': '알림 시간' });
+  const saveReminder = async () => {
+    time.disabled = !on.checked;
+    if (on.checked && !time.value) return;
+    await window.api.setSettings({ reminderTime: on.checked ? time.value : null });
+    saved(on.checked ? `매일 ${time.value}까지 공부하지 않았으면 알려 드려요.` : '알림을 껐어요.');
+  };
+  on.addEventListener('change', saveReminder);
+  time.addEventListener('change', saveReminder);
+
+  const resetDialog = confirmDialog('학습 기록을 모두 지울까요?',
+    '레슨 진도, XP, 연속 학습일, 복습 목록, 통계가 모두 사라지고 되돌릴 수 없어요. 하루 목표와 알림 설정은 그대로 남아요.',
+    '기록 지우기', async () => { await window.api.resetProgress(); saved('학습 기록을 지웠어요.'); });
+  const demoDialog = confirmDialog('시연용 기록을 넣을까요?',
+    '지금 기록을 모두 지우고, 어제까지 2주 동안 공부한 기록을 넣어요. 연속 학습일 8일, 통계, 오늘 복습할 문제가 생겨요. 되돌릴 수 없어요.',
+    '시연용 기록 넣기', async () => { await window.api.fillDemo(); saved('시연용 기록을 넣었어요. 홈과 통계에서 확인해 보세요.'); });
+
+  page('settings', s, '설정',
+    h('div', { class: 'panels narrow' },
+      panel('하루 목표',
+        h('p', { class: 'card-label' }, '홈의 오늘 목표 카드에 쓰여요.'),
+        goalPicker(set.dailyGoalMinutes, async (m) => { await window.api.setSettings({ dailyGoalMinutes: m }); saved(`하루 목표를 ${m}분으로 바꿨어요.`); })),
+      panel('알림',
+        h('p', { class: 'card-label' }, '정한 시간까지 그날 공부하지 않았으면 데스크톱 알림을 보내요. 앱이 켜져 있을 때만 동작해요.'),
+        h('div', { class: 'remind-row' }, h('label', { class: 'check', for: 'remind-on' }, on, '알림 받기'), time)),
+      panel('학습 기록 초기화',
+        h('p', { class: 'card-label' }, '처음부터 다시 공부하고 싶을 때 써요.'),
+        h('div', {}, h('button', { class: 'btn btn-danger-outline', onclick: () => resetDialog.showModal() }, '학습 기록 초기화'))),
+      panel('시연용 기록',
+        h('p', { class: 'card-label' }, '발표 시연용으로 최근 2주 학습 기록, 연속 학습일, 오늘 복습할 문제를 만들어요.'),
+        h('div', {}, h('button', { class: 'btn btn-danger-outline', onclick: () => demoDialog.showModal() }, '시연용 기록 넣기'))),
+      status),
+    resetDialog, demoDialog);
+}
+
+// Native-looking confirm: <dialog> traps focus and closes on Esc. The safe choice (취소) comes first.
+function confirmDialog(title, text, actionLabel, onConfirm) {
+  const id = `dlg-${Math.random().toString(36).slice(2)}`;
+  const dialog = h('dialog', { class: 'confirm', 'aria-labelledby': id },
+    h('h2', { id, class: 'panel-title' }, title),
+    h('p', { class: 'confirm-text' }, text),
+    h('div', { class: 'result-actions' },
+      h('button', { class: 'btn btn-secondary', onclick: () => dialog.close() }, '취소'),
+      h('button', { class: 'btn btn-danger', onclick: async () => { await onConfirm(); dialog.close(); } }, actionLabel)));
+  return dialog;
+}
+
+// ---------- Onboarding: the first run only picks the daily goal (one difficulty level, so no level test) ----------
+function showOnboarding() {
+  let goal = null;
+  const start = h('button', { class: 'btn btn-primary', disabled: true, onclick: async () => {
+    await window.api.setSettings({ dailyGoalMinutes: goal });
+    showHome();
+  } }, '시작하기');
+  show('ground',
+    h('div', { class: 'result-wrap' },
+      h('main', { class: 'result' },
+        h('div', { class: 'result-head' },
+          h('div', { class: 'logo-mark big', 'aria-hidden': 'true' }, 'CE'),
+          h('h1', {}, '하루에 얼마나 공부할까요?'),
+          h('p', { class: 'quiet' }, '목표는 설정에서 언제든 바꿀 수 있어요.')),
+        goalPicker(null, (m) => { goal = m; start.disabled = false; }),
+        h('div', { class: 'result-actions' }, start))));
+}
+
+(async () => {
+  const { dailyGoalMinutes } = await window.api.getSettings();
+  if (dailyGoalMinutes === null) showOnboarding();
+  else showHome();
+})();

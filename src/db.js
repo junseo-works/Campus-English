@@ -3,7 +3,7 @@ const path = require('node:path');
 const Database = require('better-sqlite3');
 
 // Step N brings the DB to user_version N. A fresh DB runs all of them; an old one runs only what it lacks.
-const MIGRATIONS = ['schema.sql', 'migrate-2-seed-sync.sql'];
+const MIGRATIONS = ['schema.sql', 'migrate-2-seed-sync.sql', 'migrate-3-review.sql'];
 
 function openDb(file) {
   const db = new Database(file);

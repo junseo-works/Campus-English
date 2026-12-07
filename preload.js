@@ -4,6 +4,8 @@ contextBridge.exposeInMainWorld('api', {
   getPath: () => ipcRenderer.invoke('path:get'),
   getStats: () => ipcRenderer.invoke('stats:get'),
   getLessonQuestions: (lessonId) => ipcRenderer.invoke('lesson:questions', lessonId),
-  submitAnswer: (questionId, answer) => ipcRenderer.invoke('lesson:submit', questionId, answer),
+  submitAnswer: (questionId, answer, opts) => ipcRenderer.invoke('answer:submit', questionId, answer, opts),
   finishLesson: (lessonId, result) => ipcRenderer.invoke('lesson:finish', lessonId, result),
+  getReviewQuestions: () => ipcRenderer.invoke('review:questions'),
+  finishReview: (result) => ipcRenderer.invoke('review:finish', result),
 });

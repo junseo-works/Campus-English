@@ -58,10 +58,10 @@ const dict = qs.find((q) => q.type === 'dictation');
 assert(dict.prompt === null && dict.speak === 'I am a first-year student.');
 
 // wrong answer -> review tomorrow (local date), stage 0
-const r = e.submitAnswer(db, dict.id, 'I am a student', '2026-12-07');
+const r = e.submitAnswer(db, dict.id, 'I am a student', { today: '2026-12-07' });
 assert(!r.correct && r.answer === 'I am a first-year student.');
 assert.deepStrictEqual(db.prepare('SELECT stage, due_date FROM review_queue').get(), { stage: 0, due_date: '2026-12-08' });
-assert(e.submitAnswer(db, dict.id, 'i am a first year student', '2026-12-07').correct);
+assert(e.submitAnswer(db, dict.id, 'i am a first year student', { today: '2026-12-07' }).correct);
 assert.strictEqual(db.prepare('SELECT count(*) FROM attempts').pluck().get(), 2);
 assert.throws(() => e.submitAnswer(db, dict.id, 42), /string/);
 

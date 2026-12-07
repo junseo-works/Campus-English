@@ -175,3 +175,5 @@ button:disabled { cursor: not-allowed; }
 .result-note p { font-size: 14px; line-height: 1.6; color: var(--ink); }
 .result-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .result-actions .btn { flex: 1 1 160px; min-height: 52px; font-size: 16px; font-weight: 600; }
+.menu-badge { margin-left: auto; min-width: 24px; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: #FFFFFF; font-size: 13px; font-weight: 700; text-align: center; }
+.test-date { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--streak-bg); color: var(--streak-text-dark); font-size: 12px; font-weight: 600; }

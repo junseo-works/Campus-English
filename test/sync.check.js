@@ -34,7 +34,7 @@ assert.notStrictEqual(db.prepare("SELECT title FROM units WHERE seed_id = 'u1'")
 const q1 = bySeed(db, 'u1-l1-q1');
 const q2 = bySeed(db, 'u1-l1-q2');
 const l1 = e.getPath(db)[0].lessons[0];
-e.submitAnswer(db, q2.id, 'wrong', '2026-12-07'); // attempt + review row (due 12-08)
+e.submitAnswer(db, q2.id, 'wrong', { today: '2026-12-07' }); // attempt + review row (due 12-08)
 e.finishLesson(db, l1.id, { correctCount: 8, totalCount: 8, durationSec: 60 });
 db.prepare('UPDATE questions SET reported = 1 WHERE id = ?').run(bySeed(db, 'u1-l1-q3').id);
 

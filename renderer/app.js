@@ -68,12 +68,21 @@ const WEEKDAY = '일월화수목금토';
 // ---------- Home ----------
 const MENU = [['home', '홈'], ['review', '복습'], ['stats', '통계'], ['settings', '설정']];
 
-function sidebar() {
+function menuItem(key, label, s) {
+  if (key === 'home') return h('button', { class: 'menu-item', 'aria-current': 'page', onclick: showHome }, icon(key, 20), label);
+  if (key === 'review') {
+    return s.reviewDue > 0
+      ? h('button', { class: 'menu-item', onclick: startReview }, icon(key, 20), label,
+        h('span', { class: 'menu-badge' }, h('span', { class: 'sr-only' }, '오늘 '), `${s.reviewDue}`, h('span', { class: 'sr-only' }, '문제')))
+      : h('button', { class: 'menu-item', disabled: true, title: '오늘 복습할 문제가 없어요' }, icon(key, 20), label);
+  }
+  return h('button', { class: 'menu-item', disabled: true, title: '준비 중' }, icon(key, 20), label);
+}
+
+function sidebar(s) {
   return h('nav', { class: 'sidebar', 'aria-label': '주 메뉴' },
     h('div', { class: 'logo' }, h('div', { class: 'logo-mark', 'aria-hidden': 'true' }, 'CE'), h('div', { class: 'logo-name' }, '캠퍼스 잉글리시')),
-    h('div', { class: 'menu' }, MENU.map(([key, label]) => key === 'home'
-      ? h('button', { class: 'menu-item', 'aria-current': 'page', onclick: showHome }, icon(key, 20), label)
-      : h('button', { class: 'menu-item', disabled: true, title: '준비 중' }, icon(key, 20), label))),
+    h('div', { class: 'menu' }, MENU.map(([key, label]) => menuItem(key, label, s))),
   );
 }
 
@@ -173,15 +182,24 @@ function goalCard(s) {
   );
 }
 
+const monthDay = (day) => localDay(day).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' });
+
 function reviewCard(s) {
+  const rule = h('p', { class: 'card-label' }, '틀린 문제는 1일, 3일, 7일 뒤에 다시 나와요.');
+  if (s.reviewDue > 0) {
+    return h('section', { class: 'card', 'aria-label': '복습' },
+      h('p', { class: 'card-label' }, '오늘 복습'),
+      h('p', { class: 'card-number small' }, `${s.reviewDue}문제`),
+      h('button', { class: 'btn btn-primary btn-small', onclick: startReview }, '복습 시작하기'),
+      rule);
+  }
   const n = s.nextReview;
   const gap = n && daysBetween(s.today, n.day);
-  const when = n && (gap === 0 ? '오늘' : gap === 1 ? '내일' : `${gap}일 뒤`);
   return h('section', { class: 'card', 'aria-label': '복습' },
     h('p', { class: 'card-label' }, '다음 복습'),
-    h('p', { class: 'card-number small' }, n ? `${when} · ${n.count}문제` : '없음'),
-    h('p', { class: 'card-label' }, '틀린 문제는 1일, 3일, 7일 뒤에 다시 나와요.'),
-  );
+    h('p', { class: 'card-number small' }, n ? `${monthDay(n.day)} · ${n.count}문제` : '없음'),
+    n && h('p', { class: 'card-xp' }, gap === 1 ? '내일' : `${gap}일 뒤`),
+    rule);
 }
 
 async function showHome() {
@@ -189,10 +207,11 @@ async function showHome() {
   const current = units.flatMap((u) => u.lessons).find((l) => l.unlocked && !l.done);
   show('ground',
     h('div', { class: 'shell' },
-      sidebar(),
+      sidebar(s),
       h('main', { class: 'home' },
         h('header', {},
-          h('p', { class: 'date' }, localDay(s.today).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'long' })),
+          h('p', { class: 'date' }, localDay(s.today).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'long' }),
+            s.testDate && h('span', { class: 'test-date' }, '테스트 날짜')),
           h('h1', { class: 'title' }, `오늘도 ${s.dailyGoalMinutes}분만 해볼까요?`)),
         h('div', { class: 'home-body' },
           h('section', { class: 'home-path', 'aria-label': '학습 경로' }, units.map((u) => unitSection(u, current?.id))),
@@ -207,8 +226,21 @@ async function startLesson(lesson) {
   if (questions.length === 0) return showHome(); // every question reported
   // queue: wrong questions go back to the end until answered correctly.
   // correct counts first-try answers only, so XP and accuracy reflect the first attempt.
-  const run = { lesson, queue: [...questions], total: questions.length, passed: 0, correct: 0, missed: new Set(), started: Date.now() };
-  showQuestion(run);
+  showQuestion(newRun('lesson', questions, lesson));
+}
+
+function newRun(mode, questions, lesson = null) {
+  return {
+    mode, lesson, queue: [...questions], total: questions.length, passed: 0, correct: 0, missed: new Set(), started: Date.now(),
+    schedule: { next: 0, done: 0, reset: 0 }, // review only: what the first tries did to the review schedule
+  };
+}
+
+// Review uses the lesson screen as is; the main process picks what is due today (local date).
+async function startReview() {
+  const questions = await window.api.getReviewQuestions();
+  if (questions.length === 0) return showHome();
+  showQuestion(newRun('review', questions));
 }
 
 function answerInput(q, setAnswer, submit) {
@@ -300,15 +332,18 @@ function showQuestion(run) {
   const submit = async () => {
     if (checked || !answer.trim()) return;
     checked = true;
-    const r = await window.api.submitAnswer(q.id, answer);
     const retried = run.missed.has(q.id);
+    // retry: the schedule follows the first try only, so the second showing must not move it.
+    const r = await window.api.submitAnswer(q.id, answer, { mode: run.mode, retry: retried });
+    if (r.schedule) run.schedule[r.schedule]++;
     if (!r.correct) run.missed.add(q.id);
     if (r.correct && !retried) run.correct++;
     // Translation has many correct wordings and only listed ones are accepted, so a second miss shows the answer and moves on.
     requeue = !r.correct && !(q.type === 'translate' && retried);
     if (!requeue) run.passed++;
     app.querySelector('.question').inert = true;
-    const note = r.correct ? null : requeue ? '↻ 이 문제는 레슨 끝에 다시 나와요.' : '정답을 확인하고 다음으로 넘어가요.';
+    const where = run.mode === 'review' ? '복습' : '레슨';
+    const note = r.correct ? null : requeue ? `↻ 이 문제는 ${where} 끝에 다시 나와요.` : '정답을 확인하고 다음으로 넘어가요.';
     bottom.className = `bottom-bar feedback ${r.correct ? 'right' : 'wrong'}`;
     barInner.replaceChildren(...feedbackBar(r, note, next));
     barInner.querySelector('[autofocus]').focus();
@@ -319,7 +354,7 @@ function showQuestion(run) {
   show('plain',
     h('div', { class: 'lesson' },
       h('header', { class: 'lesson-header' },
-        h('button', { class: 'icon-btn', 'aria-label': '레슨 닫기', onclick: showHome }, icon('close', 22)),
+        h('button', { class: 'icon-btn', 'aria-label': run.mode === 'review' ? '복습 닫기' : '레슨 닫기', onclick: showHome }, icon('close', 22)),
         h('div', { class: 'bar lesson-bar', role: 'progressbar', 'aria-label': '진행률', 'aria-valuemin': 0, 'aria-valuemax': run.total, 'aria-valuenow': run.passed },
           h('div', { class: 'bar-fill', style: { width: `${pct}%` } })),
         h('p', { class: 'lesson-count' }, `${run.passed} / ${run.total}`)),
@@ -341,10 +376,14 @@ function showQuestion(run) {
 async function finish(run) {
   const durationSec = (Date.now() - run.started) / 1000;
   const { total, correct, lesson } = run;
-  const s = await window.api.finishLesson(lesson.id, { correctCount: correct, totalCount: total, durationSec });
-  const lessons = (await window.api.getPath()).flatMap((u) => u.lessons);
-  const nextLesson = lessons[lessons.findIndex((l) => l.id === lesson.id) + 1];
-  const missed = run.missed.size;
+  const result = { correctCount: correct, totalCount: total, durationSec };
+  const review = run.mode === 'review';
+  const s = review ? await window.api.finishReview(result) : await window.api.finishLesson(lesson.id, result);
+  let nextLesson = null;
+  if (!review) {
+    const lessons = (await window.api.getPath()).flatMap((u) => u.lessons);
+    nextLesson = lessons[lessons.findIndex((l) => l.id === lesson.id) + 1];
+  }
   const stat = (label, value, sub, cls = '') => h('div', { class: `stat ${cls}` },
     h('p', { class: 'stat-label' }, label), h('p', { class: 'stat-value' }, value), h('p', { class: 'stat-label' }, sub));
 
@@ -353,22 +392,34 @@ async function finish(run) {
       h('main', { class: 'result' },
         h('div', { class: 'result-head' },
           h('div', { class: 'result-icon' }, icon('check', 36)),
-          h('h1', {}, '레슨 완료!'),
-          h('p', { class: 'quiet' }, `레슨 ${lesson.no} · ${lesson.title}`)),
+          h('h1', {}, review ? '복습 완료!' : '레슨 완료!'),
+          h('p', { class: 'quiet' }, review ? `오늘의 복습 · ${total}문제` : `레슨 ${lesson.no} · ${lesson.title}`)),
         h('div', { class: 'stats' },
           stat('획득 XP', `+${s.xp} XP`, `처음에 맞힌 ${correct}문제 × 10`, 'xp'),
           stat('정답률', `${Math.round((correct / total) * 100)}%`, `${total}문제 중 ${correct}개`),
           stat('걸린 시간', `${Math.floor(durationSec / 60)}분 ${Math.floor(durationSec % 60)}초`, `오늘 목표 ${s.dailyGoalMinutes}분 중 ${s.todayMinutes}분`),
           stat('연속 학습일', `${s.streak}일`, '오늘도 기록했어요', 'streak')),
-        h('div', { class: 'result-note' }, icon('calendar', 20),
-          missed
-            ? h('p', {}, `틀린 ${missed}문제는 `, h('strong', {}, '내일'), ' 복습에 나와요. 다시 맞히면 3일 뒤, 그다음엔 7일 뒤에 한 번 더 나와요.')
-            : h('p', {}, '모든 문제를 처음에 맞혔어요. 이 레슨에서 복습할 문제는 없어요.')),
+        h('div', { class: 'result-note' }, icon('calendar', 20), review ? reviewNote(run.schedule) : lessonNote(run.missed.size)),
         h('div', { class: 'result-actions' },
           h('button', { class: 'btn btn-secondary', autofocus: !nextLesson, onclick: showHome }, '홈으로'),
           nextLesson && h('button', { class: 'btn btn-primary', autofocus: true, onclick: () => startLesson(nextLesson) }, '다음 레슨'))),
     ),
   );
+}
+
+function lessonNote(missed) {
+  return missed
+    ? h('p', {}, `틀린 ${missed}문제는 `, h('strong', {}, '내일'), ' 복습에 나와요. 다시 맞히면 3일 뒤, 그다음엔 7일 뒤에 한 번 더 나와요.')
+    : h('p', {}, '모든 문제를 처음에 맞혔어요. 이 레슨에서 복습할 문제는 없어요.');
+}
+
+function reviewNote({ next, done, reset }) {
+  const parts = [
+    next && `맞힌 ${next}문제는 다음 단계(3일 뒤 또는 7일 뒤)로 넘어갔어요.`,
+    done && `${done}문제는 7일 복습까지 맞혀서 복습 목록에서 빠졌어요.`,
+    reset && `틀린 ${reset}문제는 처음 단계로 돌아가 내일 다시 나와요.`,
+  ].filter(Boolean);
+  return h('p', {}, parts.join(' '));
 }
 
 showHome();

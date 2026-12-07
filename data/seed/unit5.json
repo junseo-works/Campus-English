@@ -1,0 +1,447 @@
+{
+  "unit": {
+    "id": "u5",
+    "title": "교환학생과 기숙사 생활",
+    "topic": "해외 대학 생활 영어"
+  },
+  "lessons": [
+    {
+      "id": "u5-l1",
+      "title": "기숙사 입주와 시설 문제 알리기",
+      "questions": [
+        {
+          "id": "u5-l1-q1",
+          "type": "meaning",
+          "prompt": "dormitory",
+          "choices": [
+            "기숙사",
+            "도서관",
+            "체육관",
+            "강당"
+          ],
+          "answer": "기숙사",
+          "explanation": "dormitory는 '기숙사'예요. 줄여서 dorm이라고 많이 해요."
+        },
+        {
+          "id": "u5-l1-q2",
+          "type": "meaning",
+          "prompt": "broken",
+          "choices": [
+            "고장 난",
+            "깨끗한",
+            "새로운",
+            "비싼"
+          ],
+          "answer": "고장 난",
+          "explanation": "broken은 '고장 난, 깨진'이에요. The lamp is broken처럼 써요."
+        },
+        {
+          "id": "u5-l1-q3",
+          "type": "word_order",
+          "prompt": "히터가 작동하지 않아요.",
+          "choices": [
+            "is",
+            "The",
+            "working",
+            "heater",
+            "not"
+          ],
+          "answer": "The heater is not working",
+          "explanation": "기계가 작동하지 않을 때 is not working이라고 해요."
+        },
+        {
+          "id": "u5-l1-q4",
+          "type": "word_order",
+          "prompt": "열쇠를 어디서 받나요?",
+          "choices": [
+            "get",
+            "Where",
+            "key",
+            "I",
+            "can",
+            "my"
+          ],
+          "answer": "Where can I get my key",
+          "explanation": "'어디서 ~할 수 있나요?'는 Where can I ~?예요."
+        },
+        {
+          "id": "u5-l1-q5",
+          "type": "fill_blank",
+          "prompt": "I just moved ___ the dorm today.",
+          "choices": [
+            "into",
+            "onto",
+            "over",
+            "off"
+          ],
+          "answer": "into",
+          "explanation": "move into ~는 '~에 입주하다'예요."
+        },
+        {
+          "id": "u5-l1-q6",
+          "type": "fill_blank",
+          "prompt": "Can someone ___ the light in my room?",
+          "choices": [
+            "fix",
+            "make",
+            "build",
+            "take"
+          ],
+          "answer": "fix",
+          "explanation": "fix는 '고치다'예요. 시설 문제를 알릴 때 자주 써요."
+        },
+        {
+          "id": "u5-l1-q7",
+          "type": "dictation",
+          "prompt": "My room number is on the key.",
+          "choices": null,
+          "answer": "My room number is on the key.",
+          "explanation": "room number는 '방 번호'예요. on the key는 '열쇠에'라는 뜻이에요."
+        },
+        {
+          "id": "u5-l1-q8",
+          "type": "translate",
+          "prompt": "샤워실에 뜨거운 물이 안 나와요.",
+          "choices": null,
+          "answer": "There is no hot water in the shower.",
+          "accepted_answers": [
+            "The shower has no hot water.",
+            "There is no hot water in the shower room.",
+            "I can't get hot water in the shower.",
+            "The hot water is not working in the shower."
+          ],
+          "explanation": "'~이 없다'는 There is no ~예요. 뜨거운 물은 hot water예요."
+        }
+      ]
+    },
+    {
+      "id": "u5-l2",
+      "title": "룸메이트와 생활 규칙 정하기",
+      "questions": [
+        {
+          "id": "u5-l2-q1",
+          "type": "meaning",
+          "prompt": "roommate",
+          "choices": [
+            "룸메이트",
+            "이웃",
+            "집주인",
+            "관리인"
+          ],
+          "answer": "룸메이트",
+          "explanation": "roommate는 방을 같이 쓰는 사람이에요."
+        },
+        {
+          "id": "u5-l2-q2",
+          "type": "meaning",
+          "prompt": "share",
+          "choices": [
+            "함께 쓰다",
+            "빌려주다",
+            "청소하다",
+            "정리하다"
+          ],
+          "answer": "함께 쓰다",
+          "explanation": "share는 '함께 쓰다, 나누다'예요. share a room은 방을 같이 쓴다는 뜻이에요."
+        },
+        {
+          "id": "u5-l2-q3",
+          "type": "word_order",
+          "prompt": "청소는 번갈아 하자.",
+          "choices": [
+            "turns",
+            "Let's",
+            "cleaning",
+            "take"
+          ],
+          "answer": "Let's take turns cleaning",
+          "explanation": "take turns -ing는 '번갈아 ~하다'예요."
+        },
+        {
+          "id": "u5-l2-q4",
+          "type": "word_order",
+          "prompt": "밤에는 조용히 해 주세요.",
+          "choices": [
+            "quiet",
+            "Please",
+            "night",
+            "be",
+            "at"
+          ],
+          "answer": "Please be quiet at night",
+          "accepted_answers": [
+            "At night please be quiet"
+          ],
+          "explanation": "be quiet은 '조용히 하다'예요. 밤에는 at night이에요."
+        },
+        {
+          "id": "u5-l2-q5",
+          "type": "fill_blank",
+          "prompt": "Do you ___ if I open the window?",
+          "choices": [
+            "mind",
+            "care",
+            "matter",
+            "worry"
+          ],
+          "answer": "mind",
+          "explanation": "Do you mind if I ~?는 '~해도 괜찮을까요?'라고 공손하게 묻는 표현이에요."
+        },
+        {
+          "id": "u5-l2-q6",
+          "type": "fill_blank",
+          "prompt": "Let's keep the room ___.",
+          "choices": [
+            "clean",
+            "cleanly",
+            "cleans",
+            "cleaning"
+          ],
+          "answer": "clean",
+          "explanation": "keep + 대상 + 형용사는 '~을 …한 상태로 유지하다'예요. 형용사 clean이 와요."
+        },
+        {
+          "id": "u5-l2-q7",
+          "type": "dictation",
+          "prompt": "Can I use your desk lamp?",
+          "choices": null,
+          "answer": "Can I use your desk lamp?",
+          "explanation": "desk lamp는 책상 스탠드예요. 물건을 빌려 쓸 때 Can I use ~?라고 해요."
+        },
+        {
+          "id": "u5-l2-q8",
+          "type": "translate",
+          "prompt": "친구를 데려와도 괜찮아요?",
+          "choices": null,
+          "answer": "Is it okay if I bring a friend?",
+          "accepted_answers": [
+            "Is it OK if I bring a friend?",
+            "Can I bring a friend?",
+            "Is it all right if I bring a friend?",
+            "Do you mind if I bring a friend?",
+            "Is it okay to bring a friend?"
+          ],
+          "explanation": "Is it okay if I ~?는 '~해도 괜찮아요?'예요. bring은 '데려오다'예요."
+        }
+      ]
+    },
+    {
+      "id": "u5-l3",
+      "title": "은행 계좌·휴대폰 개통",
+      "questions": [
+        {
+          "id": "u5-l3-q1",
+          "type": "meaning",
+          "prompt": "account",
+          "choices": [
+            "계좌",
+            "현금",
+            "카드",
+            "영수증"
+          ],
+          "answer": "계좌",
+          "explanation": "account는 은행 '계좌'예요. open an account는 계좌를 만든다는 뜻이에요."
+        },
+        {
+          "id": "u5-l3-q2",
+          "type": "meaning",
+          "prompt": "passport",
+          "choices": [
+            "여권",
+            "비자",
+            "학생증",
+            "항공권"
+          ],
+          "answer": "여권",
+          "explanation": "passport는 '여권'이에요. 은행이나 휴대폰 개통 때 신분증으로 써요."
+        },
+        {
+          "id": "u5-l3-q3",
+          "type": "word_order",
+          "prompt": "계좌를 열고 싶어요.",
+          "choices": [
+            "open",
+            "I",
+            "account",
+            "to",
+            "want",
+            "an"
+          ],
+          "answer": "I want to open an account",
+          "explanation": "account는 모음으로 시작해서 an을 써요."
+        },
+        {
+          "id": "u5-l3-q4",
+          "type": "word_order",
+          "prompt": "어떤 서류가 필요한가요?",
+          "choices": [
+            "documents",
+            "What",
+            "need",
+            "I",
+            "do"
+          ],
+          "answer": "What documents do I need",
+          "explanation": "What + 명사로 '어떤 ~'을 물어요. documents는 '서류'예요."
+        },
+        {
+          "id": "u5-l3-q5",
+          "type": "fill_blank",
+          "prompt": "I'd like to get a SIM ___ for my phone.",
+          "choices": [
+            "card",
+            "chip",
+            "code",
+            "box"
+          ],
+          "answer": "card",
+          "explanation": "휴대폰에 넣는 유심은 SIM card라고 해요."
+        },
+        {
+          "id": "u5-l3-q6",
+          "type": "fill_blank",
+          "prompt": "Do I need to show my ___?",
+          "choices": [
+            "passport",
+            "passenger",
+            "passage",
+            "passing"
+          ],
+          "answer": "passport",
+          "explanation": "passport는 '여권', passenger는 '승객', passage는 '통로'예요. 비슷한 단어를 구별해요."
+        },
+        {
+          "id": "u5-l3-q7",
+          "type": "dictation",
+          "prompt": "Here is my student visa.",
+          "choices": null,
+          "answer": "Here is my student visa.",
+          "explanation": "Here is ~는 물건을 건네며 '여기 ~이 있어요'라고 할 때 써요."
+        },
+        {
+          "id": "u5-l3-q8",
+          "type": "translate",
+          "prompt": "이 카드를 해외에서 쓸 수 있나요?",
+          "choices": null,
+          "answer": "Can I use this card abroad?",
+          "accepted_answers": [
+            "Can I use this card overseas?",
+            "Can I use this card in other countries?",
+            "Can this card be used abroad?",
+            "Is this card usable abroad?"
+          ],
+          "explanation": "abroad와 overseas는 '해외에서'라는 뜻이에요. 앞에 in을 붙이지 않아요."
+        }
+      ]
+    },
+    {
+      "id": "u5-l4",
+      "title": "병원과 약국 이용하기",
+      "questions": [
+        {
+          "id": "u5-l4-q1",
+          "type": "meaning",
+          "prompt": "fever",
+          "choices": [
+            "열",
+            "기침",
+            "두통",
+            "콧물"
+          ],
+          "answer": "열",
+          "explanation": "fever는 '열'이에요. have a fever는 '열이 나다'예요."
+        },
+        {
+          "id": "u5-l4-q2",
+          "type": "meaning",
+          "prompt": "pharmacy",
+          "choices": [
+            "약국",
+            "병원",
+            "편의점",
+            "보건소"
+          ],
+          "answer": "약국",
+          "explanation": "pharmacy는 '약국'이에요. drugstore라고도 해요."
+        },
+        {
+          "id": "u5-l4-q3",
+          "type": "word_order",
+          "prompt": "머리가 아파요.",
+          "choices": [
+            "a",
+            "I",
+            "headache",
+            "have"
+          ],
+          "answer": "I have a headache",
+          "explanation": "아픈 증상은 have로 말해요. headache는 '두통'이에요."
+        },
+        {
+          "id": "u5-l4-q4",
+          "type": "word_order",
+          "prompt": "의사 선생님께 진찰받고 싶어요.",
+          "choices": [
+            "see",
+            "I",
+            "doctor",
+            "to",
+            "want",
+            "a"
+          ],
+          "answer": "I want to see a doctor",
+          "explanation": "see a doctor는 '진찰을 받다'예요."
+        },
+        {
+          "id": "u5-l4-q5",
+          "type": "fill_blank",
+          "prompt": "I am allergic ___ peanuts.",
+          "choices": [
+            "to",
+            "of",
+            "with",
+            "for"
+          ],
+          "answer": "to",
+          "explanation": "be allergic to ~는 '~에 알레르기가 있다'예요."
+        },
+        {
+          "id": "u5-l4-q6",
+          "type": "fill_blank",
+          "prompt": "I have had a cough ___ yesterday.",
+          "choices": [
+            "since",
+            "for",
+            "from",
+            "ago"
+          ],
+          "answer": "since",
+          "explanation": "have had처럼 현재완료에서 시작 시점을 말할 때는 since를 써요."
+        },
+        {
+          "id": "u5-l4-q7",
+          "type": "dictation",
+          "prompt": "Do I need a prescription for this?",
+          "choices": null,
+          "answer": "Do I need a prescription for this?",
+          "explanation": "prescription은 '처방전'이에요. 약국에서 자주 쓰는 질문이에요."
+        },
+        {
+          "id": "u5-l4-q8",
+          "type": "translate",
+          "prompt": "기침이 계속 나요.",
+          "choices": null,
+          "answer": "I keep coughing.",
+          "accepted_answers": [
+            "I can't stop coughing.",
+            "I have a bad cough.",
+            "I have been coughing a lot.",
+            "I keep on coughing.",
+            "I have a cough."
+          ],
+          "explanation": "keep -ing는 '계속 ~하다'예요. cough는 '기침하다, 기침'이에요."
+        }
+      ]
+    }
+  ]
+}

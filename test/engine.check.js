@@ -34,6 +34,10 @@ assert(g("I've lost my student ID.", 'I have lost my student ID'));
 assert(g('We are late.', "We're late"));
 assert(!g("This is Minjun's book.", 'This is Minjun is book'), "possessive 's is not 'is'");
 assert(!g('I will make the slides.', "I'd make the slides"));
+// word order: accepted_answers holds other valid orders; case is ignored, so 'Yesterday' matches the 'yesterday' block
+const wordOrder = { answer: 'I was sick yesterday', accepted_answers: '["Yesterday I was sick"]' };
+assert(grade(wordOrder, 'yesterday I was sick'));
+assert(!grade(wordOrder, 'I yesterday was sick'));
 
 // --- engine ---
 const db = openDb(':memory:');
@@ -41,7 +45,7 @@ const seedDir = path.join(__dirname, '..', 'data', 'seed');
 e.syncSeed(db, seedDir);
 const seedQuestions = e.readSeed(seedDir).units.flatMap((u) => u.lessons.flatMap((l) => l.questions)).length;
 assert.strictEqual(db.prepare('SELECT count(*) FROM questions').pluck().get(), seedQuestions);
-assert.deepStrictEqual(db.prepare('SELECT title FROM units ORDER BY order_index').pluck().all(), ['캠퍼스 첫걸음', '수업 시간 영어']);
+assert.deepStrictEqual(db.prepare('SELECT title FROM units ORDER BY order_index').pluck().all(), e.readSeed(seedDir).units.map((u) => u.unit.title));
 
 let [unit] = e.getPath(db);
 const [l1, l2] = unit.lessons;

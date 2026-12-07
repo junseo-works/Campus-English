@@ -1,0 +1,441 @@
+{
+  "unit": {
+    "id": "u6",
+    "title": "전공 원서 읽기",
+    "topic": "영어 교재와 논문 읽기"
+  },
+  "lessons": [
+    {
+      "id": "u6-l1",
+      "title": "교재 구성 이해하기",
+      "questions": [
+        {
+          "id": "u6-l1-q1",
+          "type": "meaning",
+          "prompt": "chapter",
+          "choices": [
+            "(책의) 장",
+            "쪽",
+            "표",
+            "부록"
+          ],
+          "answer": "(책의) 장",
+          "explanation": "chapter는 책의 '장'이에요. Chapter 3은 3장이에요."
+        },
+        {
+          "id": "u6-l1-q2",
+          "type": "meaning",
+          "prompt": "appendix",
+          "choices": [
+            "부록",
+            "목차",
+            "색인",
+            "서문"
+          ],
+          "answer": "부록",
+          "explanation": "appendix는 책 뒤에 붙는 '부록'이에요."
+        },
+        {
+          "id": "u6-l1-q3",
+          "type": "word_order",
+          "prompt": "그림을 보세요.",
+          "choices": [
+            "at",
+            "Look",
+            "figure",
+            "the"
+          ],
+          "answer": "Look at the figure",
+          "explanation": "원서에서 figure는 '그림, 도표'를 뜻해요. Figure 2.1처럼 번호가 붙어요."
+        },
+        {
+          "id": "u6-l1-q4",
+          "type": "word_order",
+          "prompt": "목차에서 찾아보세요.",
+          "choices": [
+            "the",
+            "Check",
+            "contents",
+            "table",
+            "of"
+          ],
+          "answer": "Check the table of contents",
+          "explanation": "table of contents는 '목차'예요."
+        },
+        {
+          "id": "u6-l1-q5",
+          "type": "fill_blank",
+          "prompt": "The answers are in the ___ at the back of the book.",
+          "choices": [
+            "appendix",
+            "preface",
+            "title",
+            "cover"
+          ],
+          "answer": "appendix",
+          "explanation": "책 뒤에 있는 부록은 appendix예요. preface는 책 앞의 '서문'이에요."
+        },
+        {
+          "id": "u6-l1-q6",
+          "type": "fill_blank",
+          "prompt": "See Figure 2 ___ page 15.",
+          "choices": [
+            "on",
+            "in",
+            "at",
+            "to"
+          ],
+          "answer": "on",
+          "explanation": "몇 쪽에 있다고 할 때는 on page ~를 써요."
+        },
+        {
+          "id": "u6-l1-q7",
+          "type": "dictation",
+          "prompt": "Read the summary at the end of each chapter.",
+          "choices": null,
+          "answer": "Read the summary at the end of each chapter.",
+          "explanation": "each chapter는 '각 장'이에요. 장마다 끝에 요약이 있다는 뜻이에요."
+        },
+        {
+          "id": "u6-l1-q8",
+          "type": "translate",
+          "prompt": "이 장의 핵심 개념은 무엇인가요?",
+          "choices": null,
+          "answer": "What is the key concept of this chapter?",
+          "accepted_answers": [
+            "What is the main concept of this chapter?",
+            "What is the key idea of this chapter?",
+            "What is the main idea of this chapter?",
+            "What is the key concept in this chapter?"
+          ],
+          "explanation": "key concept은 '핵심 개념'이에요. main idea라고도 해요."
+        }
+      ]
+    },
+    {
+      "id": "u6-l2",
+      "title": "자주 나오는 학술 동사",
+      "questions": [
+        {
+          "id": "u6-l2-q1",
+          "type": "meaning",
+          "prompt": "analyze",
+          "choices": [
+            "분석하다",
+            "요약하다",
+            "비교하다",
+            "정의하다"
+          ],
+          "answer": "분석하다",
+          "explanation": "analyze는 '분석하다'예요. 명사는 analysis예요."
+        },
+        {
+          "id": "u6-l2-q2",
+          "type": "meaning",
+          "prompt": "compare",
+          "choices": [
+            "비교하다",
+            "분석하다",
+            "증명하다",
+            "예측하다"
+          ],
+          "answer": "비교하다",
+          "explanation": "compare는 '비교하다'예요. compare A with B는 A와 B를 비교한다는 뜻이에요."
+        },
+        {
+          "id": "u6-l2-q3",
+          "type": "word_order",
+          "prompt": "이 연구는 두 가지 방법을 비교합니다.",
+          "choices": [
+            "compares",
+            "This",
+            "methods",
+            "study",
+            "two"
+          ],
+          "answer": "This study compares two methods",
+          "explanation": "주어 This study가 3인칭 단수라서 compares에 s가 붙어요."
+        },
+        {
+          "id": "u6-l2-q4",
+          "type": "word_order",
+          "prompt": "저자는 그 용어를 정의합니다.",
+          "choices": [
+            "defines",
+            "The",
+            "term",
+            "author",
+            "the"
+          ],
+          "answer": "The author defines the term",
+          "explanation": "define은 '정의하다', term은 '용어'예요. 원서에서 정말 자주 나와요."
+        },
+        {
+          "id": "u6-l2-q5",
+          "type": "fill_blank",
+          "prompt": "The results ___ that sleep improves memory.",
+          "choices": [
+            "suggest",
+            "suggestion",
+            "suggests",
+            "suggesting"
+          ],
+          "answer": "suggest",
+          "explanation": "주어 The results가 복수라서 s 없는 suggest를 써요. suggest that ~은 '~임을 시사하다'예요."
+        },
+        {
+          "id": "u6-l2-q6",
+          "type": "fill_blank",
+          "prompt": "Researchers ___ data from many students.",
+          "choices": [
+            "collected",
+            "corrected",
+            "connected",
+            "collapsed"
+          ],
+          "answer": "collected",
+          "explanation": "collect data는 '자료를 모으다'예요. corrected(고쳤다), connected(연결했다)와 헷갈리지 마세요."
+        },
+        {
+          "id": "u6-l2-q7",
+          "type": "dictation",
+          "prompt": "The data support our hypothesis.",
+          "choices": null,
+          "answer": "The data support our hypothesis.",
+          "explanation": "hypothesis는 '가설'이에요. support는 '뒷받침하다'라는 뜻이에요."
+        },
+        {
+          "id": "u6-l2-q8",
+          "type": "translate",
+          "prompt": "이 장은 두 이론을 비교한다.",
+          "choices": null,
+          "answer": "This chapter compares two theories.",
+          "accepted_answers": [
+            "This chapter compares the two theories.",
+            "The chapter compares two theories.",
+            "The chapter compares the two theories.",
+            "This chapter makes a comparison of two theories."
+          ],
+          "explanation": "theory의 복수형은 theories예요. 주어가 단수라서 compares를 써요."
+        }
+      ]
+    },
+    {
+      "id": "u6-l3",
+      "title": "연결어로 글 흐름 읽기",
+      "questions": [
+        {
+          "id": "u6-l3-q1",
+          "type": "meaning",
+          "prompt": "however",
+          "choices": [
+            "하지만",
+            "그러므로",
+            "예를 들면",
+            "게다가"
+          ],
+          "answer": "하지만",
+          "explanation": "however는 앞 내용과 반대되는 말을 할 때 쓰는 '하지만'이에요."
+        },
+        {
+          "id": "u6-l3-q2",
+          "type": "meaning",
+          "prompt": "therefore",
+          "choices": [
+            "그러므로",
+            "하지만",
+            "반면에",
+            "예를 들어"
+          ],
+          "answer": "그러므로",
+          "explanation": "therefore는 결과를 말할 때 쓰는 '그러므로'예요."
+        },
+        {
+          "id": "u6-l3-q3",
+          "type": "word_order",
+          "prompt": "게다가 비용도 적게 듭니다.",
+          "choices": [
+            "In",
+            "addition",
+            "it",
+            "less",
+            "costs"
+          ],
+          "answer": "In addition it costs less",
+          "explanation": "In addition은 '게다가'예요. 원래 문장에서는 뒤에 쉼표를 찍어요."
+        },
+        {
+          "id": "u6-l3-q4",
+          "type": "word_order",
+          "prompt": "예를 들어 많은 학생들이 아침을 거릅니다.",
+          "choices": [
+            "For",
+            "example",
+            "many",
+            "skip",
+            "students",
+            "breakfast"
+          ],
+          "answer": "For example many students skip breakfast",
+          "explanation": "For example은 '예를 들어'예요. skip breakfast는 '아침을 거르다'예요."
+        },
+        {
+          "id": "u6-l3-q5",
+          "type": "fill_blank",
+          "prompt": "The test was hard. ___, most students passed.",
+          "choices": [
+            "However",
+            "Therefore",
+            "Because",
+            "So"
+          ],
+          "answer": "However",
+          "explanation": "시험이 어려웠는데 대부분 통과했으니 반대 흐름이에요. 그래서 However를 써요."
+        },
+        {
+          "id": "u6-l3-q6",
+          "type": "fill_blank",
+          "prompt": "It rained all day. ___, the game was canceled.",
+          "choices": [
+            "Therefore",
+            "However",
+            "Although",
+            "Instead"
+          ],
+          "answer": "Therefore",
+          "explanation": "비가 와서 경기가 취소됐으니 원인과 결과예요. 그래서 Therefore를 써요."
+        },
+        {
+          "id": "u6-l3-q7",
+          "type": "dictation",
+          "prompt": "On the other hand, the cost is high.",
+          "choices": null,
+          "answer": "On the other hand, the cost is high.",
+          "explanation": "On the other hand는 '반면에'예요. 다른 면을 말할 때 써요."
+        },
+        {
+          "id": "u6-l3-q8",
+          "type": "translate",
+          "prompt": "반면에 이 방법은 더 느립니다.",
+          "choices": null,
+          "answer": "On the other hand, this method is slower.",
+          "accepted_answers": [
+            "However, this method is slower.",
+            "In contrast, this method is slower.",
+            "By contrast, this method is slower.",
+            "On the other hand, this way is slower."
+          ],
+          "explanation": "'반면에'는 On the other hand나 In contrast예요. slow의 비교급은 slower예요."
+        }
+      ]
+    },
+    {
+      "id": "u6-l4",
+      "title": "정의와 예시 문장 읽기",
+      "questions": [
+        {
+          "id": "u6-l4-q1",
+          "type": "meaning",
+          "prompt": "definition",
+          "choices": [
+            "정의",
+            "예시",
+            "결론",
+            "가설"
+          ],
+          "answer": "정의",
+          "explanation": "definition은 용어의 '정의'예요. 동사는 define이에요."
+        },
+        {
+          "id": "u6-l4-q2",
+          "type": "meaning",
+          "prompt": "example",
+          "choices": [
+            "예시",
+            "증거",
+            "주장",
+            "요약"
+          ],
+          "answer": "예시",
+          "explanation": "example은 '예시'예요. for example은 '예를 들어'예요."
+        },
+        {
+          "id": "u6-l4-q3",
+          "type": "word_order",
+          "prompt": "이것을 수요라고 부릅니다.",
+          "choices": [
+            "called",
+            "This",
+            "demand",
+            "is"
+          ],
+          "answer": "This is called demand",
+          "explanation": "be called ~는 '~라고 불리다'예요. 원서에서 새 용어를 소개할 때 자주 나와요."
+        },
+        {
+          "id": "u6-l4-q4",
+          "type": "word_order",
+          "prompt": "그것은 에너지의 한 종류입니다.",
+          "choices": [
+            "type",
+            "It",
+            "energy",
+            "a",
+            "is",
+            "of"
+          ],
+          "answer": "It is a type of energy",
+          "explanation": "a type of ~는 '~의 한 종류'예요."
+        },
+        {
+          "id": "u6-l4-q5",
+          "type": "fill_blank",
+          "prompt": "A noun is a word that ___ to a person, place, or thing.",
+          "choices": [
+            "refers",
+            "means",
+            "says",
+            "calls"
+          ],
+          "answer": "refers",
+          "explanation": "refer to ~는 '~을 가리키다'예요. 정의 문장에서 자주 써요."
+        },
+        {
+          "id": "u6-l4-q6",
+          "type": "fill_blank",
+          "prompt": "Fruits ___ as apples and oranges are healthy.",
+          "choices": [
+            "such",
+            "like",
+            "for",
+            "so"
+          ],
+          "answer": "such",
+          "explanation": "such as ~는 '~와 같은'이라는 뜻으로 예를 들 때 써요."
+        },
+        {
+          "id": "u6-l4-q7",
+          "type": "dictation",
+          "prompt": "This term is defined in the glossary.",
+          "choices": null,
+          "answer": "This term is defined in the glossary.",
+          "explanation": "glossary는 책 뒤의 '용어 풀이'예요. be defined는 '정의되다'예요."
+        },
+        {
+          "id": "u6-l4-q8",
+          "type": "translate",
+          "prompt": "이 단어는 무슨 뜻인가요?",
+          "choices": null,
+          "answer": "What does this word mean?",
+          "accepted_answers": [
+            "What is the meaning of this word?",
+            "What does the word mean?",
+            "What does this word mean here?",
+            "What is this word's meaning?"
+          ],
+          "explanation": "뜻을 물을 때는 What does ~ mean?이에요. does가 있으니 mean에 s를 붙이지 않아요."
+        }
+      ]
+    }
+  ]
+}

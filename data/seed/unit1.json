@@ -208,7 +208,6 @@
           "choices": null,
           "answer": "When is the assignment due?",
           "accepted_answers": [
-            "When's the assignment due?",
             "When is the homework due?",
             "When is the deadline for the assignment?",
             "When is the assignment deadline?"
@@ -319,7 +318,6 @@
           "accepted_answers": [
             "I lost my student ID.",
             "I've lost my student ID card.",
-            "I have lost my student ID card.",
             "I've lost my student ID.",
             "I lost my ID card."
           ],

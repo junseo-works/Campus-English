@@ -1,0 +1,450 @@
+{
+  "unit": {
+    "id": "u4",
+    "title": "영어 발표와 질의응답",
+    "topic": "수업 발표에서 쓰는 영어"
+  },
+  "lessons": [
+    {
+      "id": "u4-l1",
+      "title": "발표 시작과 주제 소개",
+      "questions": [
+        {
+          "id": "u4-l1-q1",
+          "type": "meaning",
+          "prompt": "presentation",
+          "choices": [
+            "발표",
+            "토론",
+            "시험",
+            "보고서"
+          ],
+          "answer": "발표",
+          "explanation": "presentation은 '발표'예요. give a presentation은 '발표하다'예요."
+        },
+        {
+          "id": "u4-l1-q2",
+          "type": "meaning",
+          "prompt": "topic",
+          "choices": [
+            "주제",
+            "목차",
+            "결론",
+            "서론"
+          ],
+          "answer": "주제",
+          "explanation": "topic은 이야기할 '주제'예요. 발표 첫머리에 주제를 소개해요."
+        },
+        {
+          "id": "u4-l1-q3",
+          "type": "word_order",
+          "prompt": "오늘 저는 기후 변화에 대해 이야기하겠습니다.",
+          "choices": [
+            "about",
+            "Today",
+            "talk",
+            "climate",
+            "I",
+            "will",
+            "change"
+          ],
+          "answer": "Today I will talk about climate change",
+          "accepted_answers": [
+            "I will talk about climate change today"
+          ],
+          "explanation": "talk about ~은 '~에 대해 이야기하다'예요. climate change는 '기후 변화'예요."
+        },
+        {
+          "id": "u4-l1-q4",
+          "type": "word_order",
+          "prompt": "제 발표는 세 부분으로 나뉩니다.",
+          "choices": [
+            "has",
+            "My",
+            "parts",
+            "presentation",
+            "three"
+          ],
+          "answer": "My presentation has three parts",
+          "explanation": "영어로는 '세 부분을 가지고 있다'처럼 has three parts라고 해요."
+        },
+        {
+          "id": "u4-l1-q5",
+          "type": "fill_blank",
+          "prompt": "Thank you all for ___ here.",
+          "choices": [
+            "being",
+            "be",
+            "been",
+            "to be"
+          ],
+          "answer": "being",
+          "explanation": "for 같은 전치사 뒤에는 동사에 -ing를 붙여요."
+        },
+        {
+          "id": "u4-l1-q6",
+          "type": "fill_blank",
+          "prompt": "Let me start ___ a question.",
+          "choices": [
+            "with",
+            "by",
+            "from",
+            "at"
+          ],
+          "answer": "with",
+          "explanation": "start with ~는 '~로 시작하다'예요. 질문으로 발표를 시작하겠다는 뜻이에요."
+        },
+        {
+          "id": "u4-l1-q7",
+          "type": "dictation",
+          "prompt": "Let me introduce our team members.",
+          "choices": null,
+          "answer": "Let me introduce our team members.",
+          "explanation": "Let me ~는 '제가 ~할게요'예요. introduce는 '소개하다'예요."
+        },
+        {
+          "id": "u4-l1-q8",
+          "type": "translate",
+          "prompt": "오늘의 주제는 학생 식당입니다.",
+          "choices": null,
+          "answer": "Today's topic is the student cafeteria.",
+          "accepted_answers": [
+            "The topic today is the student cafeteria.",
+            "Our topic today is the student cafeteria.",
+            "Today's topic is the school cafeteria.",
+            "Today's topic is the campus cafeteria."
+          ],
+          "explanation": "Today's topic은 '오늘의 주제'예요. 학생 식당은 student cafeteria라고 해요."
+        }
+      ]
+    },
+    {
+      "id": "u4-l2",
+      "title": "슬라이드 넘기며 설명하기",
+      "questions": [
+        {
+          "id": "u4-l2-q1",
+          "type": "meaning",
+          "prompt": "graph",
+          "choices": [
+            "그래프",
+            "표",
+            "사진",
+            "지도"
+          ],
+          "answer": "그래프",
+          "explanation": "graph는 '그래프'예요. 표는 table이라고 해요."
+        },
+        {
+          "id": "u4-l2-q2",
+          "type": "meaning",
+          "prompt": "summary",
+          "choices": [
+            "요약",
+            "결론",
+            "서론",
+            "목차"
+          ],
+          "answer": "요약",
+          "explanation": "summary는 '요약'이에요. in summary는 '요약하면'이라는 뜻이에요."
+        },
+        {
+          "id": "u4-l2-q3",
+          "type": "word_order",
+          "prompt": "다음 슬라이드로 넘어가겠습니다.",
+          "choices": [
+            "on",
+            "Let's",
+            "next",
+            "to",
+            "move",
+            "the",
+            "slide"
+          ],
+          "answer": "Let's move on to the next slide",
+          "explanation": "move on to ~는 '~로 넘어가다'예요. 발표에서 화면을 넘길 때 자주 써요."
+        },
+        {
+          "id": "u4-l2-q4",
+          "type": "word_order",
+          "prompt": "이 그래프를 보세요.",
+          "choices": [
+            "at",
+            "Please",
+            "graph",
+            "look",
+            "this"
+          ],
+          "answer": "Please look at this graph",
+          "explanation": "'~을 보다'는 look at ~이에요. Please를 앞에 붙여 공손하게 말해요."
+        },
+        {
+          "id": "u4-l2-q5",
+          "type": "fill_blank",
+          "prompt": "As you can ___, sales went up.",
+          "choices": [
+            "see",
+            "look",
+            "watch",
+            "show"
+          ],
+          "answer": "see",
+          "explanation": "As you can see는 '보시다시피'예요. 그래프를 설명할 때 자주 써요."
+        },
+        {
+          "id": "u4-l2-q6",
+          "type": "fill_blank",
+          "prompt": "This graph ___ how many students use the library.",
+          "choices": [
+            "shows",
+            "says",
+            "watches",
+            "sees"
+          ],
+          "answer": "shows",
+          "explanation": "그래프나 표가 무언가를 '보여 준다'고 할 때는 show를 써요."
+        },
+        {
+          "id": "u4-l2-q7",
+          "type": "dictation",
+          "prompt": "Let me explain this chart.",
+          "choices": null,
+          "answer": "Let me explain this chart.",
+          "explanation": "chart는 그래프나 도표를 함께 이르는 말이에요."
+        },
+        {
+          "id": "u4-l2-q8",
+          "type": "translate",
+          "prompt": "이 표는 설문 결과를 보여 줍니다.",
+          "choices": null,
+          "answer": "This table shows the survey results.",
+          "accepted_answers": [
+            "This table shows the results of the survey.",
+            "This chart shows the survey results.",
+            "This table shows the results of our survey.",
+            "This table shows our survey results."
+          ],
+          "explanation": "표는 table, 설문 결과는 survey results예요. 주어가 This table이라서 shows를 써요."
+        }
+      ]
+    },
+    {
+      "id": "u4-l3",
+      "title": "질문 받고 답하기",
+      "questions": [
+        {
+          "id": "u4-l3-q1",
+          "type": "meaning",
+          "prompt": "audience",
+          "choices": [
+            "청중",
+            "발표자",
+            "교수",
+            "조원"
+          ],
+          "answer": "청중",
+          "explanation": "audience는 발표를 듣는 '청중'이에요."
+        },
+        {
+          "id": "u4-l3-q2",
+          "type": "meaning",
+          "prompt": "comment",
+          "choices": [
+            "의견",
+            "질문",
+            "대답",
+            "박수"
+          ],
+          "answer": "의견",
+          "explanation": "comment는 '의견, 논평'이에요. Any comments?는 의견을 묻는 말이에요."
+        },
+        {
+          "id": "u4-l3-q3",
+          "type": "word_order",
+          "prompt": "질문 있으신가요?",
+          "choices": [
+            "any",
+            "Does",
+            "questions",
+            "have",
+            "anyone"
+          ],
+          "answer": "Does anyone have any questions",
+          "explanation": "anyone은 3인칭 단수라서 Does를 써요. 발표 끝에 질문을 받을 때 써요."
+        },
+        {
+          "id": "u4-l3-q4",
+          "type": "word_order",
+          "prompt": "좋은 질문 감사합니다.",
+          "choices": [
+            "for",
+            "Thank",
+            "question",
+            "you",
+            "that",
+            "great"
+          ],
+          "answer": "Thank you for that great question",
+          "explanation": "질문에 답하기 전에 고맙다고 할 때 쓰는 표현이에요."
+        },
+        {
+          "id": "u4-l3-q5",
+          "type": "fill_blank",
+          "prompt": "Does that ___ your question?",
+          "choices": [
+            "answer",
+            "reply",
+            "respond",
+            "explain"
+          ],
+          "answer": "answer",
+          "explanation": "answer는 바로 뒤에 목적어가 와요. reply와 respond는 to가 있어야 해요."
+        },
+        {
+          "id": "u4-l3-q6",
+          "type": "fill_blank",
+          "prompt": "Thank you ___ asking.",
+          "choices": [
+            "for",
+            "to",
+            "of",
+            "with"
+          ],
+          "answer": "for",
+          "explanation": "Thank you for asking은 '물어봐 주셔서 감사합니다'예요."
+        },
+        {
+          "id": "u4-l3-q7",
+          "type": "dictation",
+          "prompt": "That is a great question.",
+          "choices": null,
+          "answer": "That is a great question.",
+          "explanation": "좋은 질문을 받았을 때 답하기 전에 하는 말이에요."
+        },
+        {
+          "id": "u4-l3-q8",
+          "type": "translate",
+          "prompt": "다시 한번 말씀해 주시겠어요?",
+          "choices": null,
+          "answer": "Could you say that again?",
+          "accepted_answers": [
+            "Could you repeat that?",
+            "Can you say that again?",
+            "Can you repeat that?",
+            "Could you repeat the question?",
+            "Would you say that again?"
+          ],
+          "explanation": "질문을 잘 못 들었을 때 Could you say that again? 또는 Could you repeat that?이라고 해요."
+        }
+      ]
+    },
+    {
+      "id": "u4-l4",
+      "title": "모르는 질문 대처와 마무리",
+      "questions": [
+        {
+          "id": "u4-l4-q1",
+          "type": "meaning",
+          "prompt": "conclusion",
+          "choices": [
+            "결론",
+            "서론",
+            "본론",
+            "목차"
+          ],
+          "answer": "결론",
+          "explanation": "conclusion은 '결론'이에요. In conclusion은 '결론적으로'라는 뜻이에요."
+        },
+        {
+          "id": "u4-l4-q2",
+          "type": "meaning",
+          "prompt": "honestly",
+          "choices": [
+            "솔직히",
+            "아마",
+            "분명히",
+            "빨리"
+          ],
+          "answer": "솔직히",
+          "explanation": "honestly는 '솔직히'예요. 모르는 질문에 솔직하게 답할 때 써요."
+        },
+        {
+          "id": "u4-l4-q3",
+          "type": "word_order",
+          "prompt": "그건 잘 모르겠습니다.",
+          "choices": [
+            "about",
+            "I",
+            "sure",
+            "not",
+            "am",
+            "that"
+          ],
+          "answer": "I am not sure about that",
+          "explanation": "I am not sure about ~는 '~은 잘 모르겠다'예요. I don't know보다 부드러워요."
+        },
+        {
+          "id": "u4-l4-q4",
+          "type": "word_order",
+          "prompt": "들어 주셔서 감사합니다.",
+          "choices": [
+            "for",
+            "Thank",
+            "listening",
+            "you"
+          ],
+          "answer": "Thank you for listening",
+          "explanation": "발표를 마칠 때 하는 인사예요. for 뒤에 -ing가 와요."
+        },
+        {
+          "id": "u4-l4-q5",
+          "type": "fill_blank",
+          "prompt": "To ___ up, we found three main problems.",
+          "choices": [
+            "sum",
+            "add",
+            "make",
+            "take"
+          ],
+          "answer": "sum",
+          "explanation": "To sum up은 '요약하면'이에요. 발표를 마무리할 때 써요."
+        },
+        {
+          "id": "u4-l4-q6",
+          "type": "fill_blank",
+          "prompt": "I will get back ___ you later.",
+          "choices": [
+            "to",
+            "for",
+            "with",
+            "at"
+          ],
+          "answer": "to",
+          "explanation": "get back to ~는 '나중에 ~에게 다시 연락하다'예요."
+        },
+        {
+          "id": "u4-l4-q7",
+          "type": "dictation",
+          "prompt": "Let me check and get back to you.",
+          "choices": null,
+          "answer": "Let me check and get back to you.",
+          "explanation": "바로 답하기 어려운 질문에 '확인하고 알려 드릴게요'라고 할 때 써요."
+        },
+        {
+          "id": "u4-l4-q8",
+          "type": "translate",
+          "prompt": "그 질문에 대한 답은 잘 모르겠습니다.",
+          "choices": null,
+          "answer": "I don't know the answer to that question.",
+          "accepted_answers": [
+            "I am not sure about the answer to that question.",
+            "I do not know the answer to the question.",
+            "I am not sure of the answer to that question.",
+            "I don't know the answer to your question."
+          ],
+          "explanation": "'~에 대한 답'은 the answer to ~예요. of가 아니라 to를 써요."
+        }
+      ]
+    }
+  ]
+}

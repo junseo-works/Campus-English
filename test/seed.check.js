@@ -28,10 +28,14 @@ function checkQuestion(q, err) {
   if ((q.type === 'meaning' || q.type === 'fill_blank') && !q.choices.includes(q.answer)) err(`정답 "${q.answer}"이 보기에 없음`);
   if (q.type === 'fill_blank' && q.prompt.split('___').length !== 2) err('빈칸(___)이 정확히 하나여야 함');
   if (q.type === 'word_order') {
-    const blocks = [...q.choices].sort().join('|');
-    const words = q.answer.split(' ').sort().join('|');
-    if (blocks !== words) err(`단어 블록 [${q.choices.join(', ')}]이 정답 단어 [${q.answer}]와 다름`);
+    // Every correct order (answer and accepted_answers) must use exactly the given blocks.
+    const blocks = q.choices.map((c) => c.toLowerCase()).sort().join('|');
+    for (const ans of [q.answer, ...(q.accepted_answers ?? [])]) {
+      if (ans.toLowerCase().split(' ').sort().join('|') !== blocks) err(`단어 블록 [${q.choices.join(', ')}]이 정답 단어 [${ans}]와 다름`);
+    }
   }
+  const all = [q.answer, ...(q.accepted_answers ?? [])].map(normalize);
+  if (new Set(all).size !== all.length) err('accepted_answers에 정답과 같은(또는 서로 같은) 답이 있음');
   if (q.type === 'dictation' && q.prompt !== q.answer) err('dictation은 prompt와 answer가 같아야 함');
   if (q.type === 'translate' && (q.accepted_answers?.length ?? 0) < MIN_ACCEPTED) {
     err(`translate의 accepted_answers가 ${MIN_ACCEPTED}개 미만 (${q.accepted_answers?.length ?? 0}개)`);
@@ -108,11 +112,13 @@ fs.writeFileSync(path.join(tmp, 'bad.json'), JSON.stringify({ unit: { id: 'unit9
   q('translate', '안녕', 'Hi.', { accepted_answers: ['Hello.'] }),
   q('meaning', 'Major!', '전공', { choices: ['전공', '과제'] }),
   { ...q('meaning', 'minor', '부전공', { choices: ['부전공', '전공'] }), id: 'u9-l1-q1' },
+  q('word_order', '어제 아팠어요.', 'I was sick yesterday', { choices: ['sick', 'I', 'yesterday', 'was'], accepted_answers: ['Yesterday I was ill'] }),
+  q('translate', '고마워요', 'Thank you.', { accepted_answers: ["Thanks.", 'Thank  you!', 'Thanks a lot.'] }),
 ] }] }));
 fs.writeFileSync(path.join(tmp, 'broken.json'), '{ not json');
 const found = checkSeedDir(tmp).join('\n');
 for (const expected of ['JSON 형식 오류', '문제가 8개가 아님', '"전공"이 보기에 없음', '단어 블록', '빈칸(___)', 'prompt와 answer가 같아야', 'accepted_answers가 3개 미만 (1개)', '중복 문제',
-  'version은 1 이상의 정수', 'id 형식 오류 "unit9"', 'id u9-l1-q1가']) {
+  'version은 1 이상의 정수', '정답 단어 [Yesterday I was ill]', '정답과 같은', 'id 형식 오류 "unit9"', 'id u9-l1-q1가']) {
   assert(found.includes(expected), `checker missed: ${expected}\n${found}`);
 }
 

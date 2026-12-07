@@ -1,0 +1,449 @@
+{
+  "unit": {
+    "id": "u3",
+    "title": "교수님께 이메일 쓰기",
+    "topic": "교수님께 보내는 영어 이메일"
+  },
+  "lessons": [
+    {
+      "id": "u3-l1",
+      "title": "이메일 인사와 맺음말",
+      "questions": [
+        {
+          "id": "u3-l1-q1",
+          "type": "meaning",
+          "prompt": "greeting",
+          "choices": [
+            "인사말",
+            "서명",
+            "제목",
+            "첨부 파일"
+          ],
+          "answer": "인사말",
+          "explanation": "greeting은 '인사말'이에요. 이메일은 Dear ~ 같은 인사말로 시작해요."
+        },
+        {
+          "id": "u3-l1-q2",
+          "type": "meaning",
+          "prompt": "subject line",
+          "choices": [
+            "이메일 제목",
+            "받는 사람",
+            "본문",
+            "서명"
+          ],
+          "answer": "이메일 제목",
+          "explanation": "subject line은 이메일의 '제목'이에요. 무슨 일인지 한눈에 보이게 써요."
+        },
+        {
+          "id": "u3-l1-q3",
+          "type": "word_order",
+          "prompt": "김 교수님께",
+          "choices": [
+            "Kim",
+            "Dear",
+            "Professor"
+          ],
+          "answer": "Dear Professor Kim",
+          "explanation": "교수님께 쓰는 이메일은 Dear Professor + 성으로 시작해요."
+        },
+        {
+          "id": "u3-l1-q4",
+          "type": "word_order",
+          "prompt": "답장 기다리겠습니다.",
+          "choices": [
+            "forward",
+            "I",
+            "reply",
+            "to",
+            "look",
+            "your"
+          ],
+          "answer": "I look forward to your reply",
+          "explanation": "look forward to ~는 '~을 기대하다'예요. 이메일 끝에 자주 쓰는 공손한 표현이에요."
+        },
+        {
+          "id": "u3-l1-q5",
+          "type": "fill_blank",
+          "prompt": "Thank you ___ your time.",
+          "choices": [
+            "for",
+            "to",
+            "with",
+            "at"
+          ],
+          "answer": "for",
+          "explanation": "감사한 이유를 말할 때는 Thank you for ~를 써요."
+        },
+        {
+          "id": "u3-l1-q6",
+          "type": "fill_blank",
+          "prompt": "Best ___,",
+          "choices": [
+            "regards",
+            "regard",
+            "regarding",
+            "regarded"
+          ],
+          "answer": "regards",
+          "explanation": "Best regards는 이메일 맺음말이에요. regards처럼 s를 붙여요."
+        },
+        {
+          "id": "u3-l1-q7",
+          "type": "dictation",
+          "prompt": "I hope you are doing well.",
+          "choices": null,
+          "answer": "I hope you are doing well.",
+          "explanation": "이메일 첫머리에 쓰는 안부 인사예요. '잘 지내고 계시길 바랍니다'라는 뜻이에요."
+        },
+        {
+          "id": "u3-l1-q8",
+          "type": "translate",
+          "prompt": "읽어 주셔서 감사합니다.",
+          "choices": null,
+          "answer": "Thank you for reading.",
+          "accepted_answers": [
+            "Thanks for reading.",
+            "Thank you for reading this.",
+            "Thank you for reading my email.",
+            "Thanks for reading my email."
+          ],
+          "explanation": "Thank you for 뒤에 -ing를 붙여 고마운 행동을 말해요."
+        }
+      ]
+    },
+    {
+      "id": "u3-l2",
+      "title": "결석 알리고 양해 구하기",
+      "questions": [
+        {
+          "id": "u3-l2-q1",
+          "type": "meaning",
+          "prompt": "absent",
+          "choices": [
+            "결석한",
+            "지각한",
+            "조퇴한",
+            "출석한"
+          ],
+          "answer": "결석한",
+          "explanation": "absent는 '결석한'이에요. be absent from class는 수업에 결석한다는 뜻이에요."
+        },
+        {
+          "id": "u3-l2-q2",
+          "type": "meaning",
+          "prompt": "apologize",
+          "choices": [
+            "사과하다",
+            "설명하다",
+            "부탁하다",
+            "확인하다"
+          ],
+          "answer": "사과하다",
+          "explanation": "apologize는 '사과하다'예요. apologize for ~는 '~에 대해 사과하다'예요."
+        },
+        {
+          "id": "u3-l2-q3",
+          "type": "word_order",
+          "prompt": "오늘 수업에 참석할 수 없습니다.",
+          "choices": [
+            "attend",
+            "I",
+            "today",
+            "cannot",
+            "class"
+          ],
+          "answer": "I cannot attend class today",
+          "accepted_answers": [
+            "Today I cannot attend class"
+          ],
+          "explanation": "attend는 '참석하다'예요. today 같은 시간 표현은 보통 문장 끝에 와요."
+        },
+        {
+          "id": "u3-l2-q4",
+          "type": "word_order",
+          "prompt": "저는 어제 아팠어요.",
+          "choices": [
+            "sick",
+            "I",
+            "yesterday",
+            "was"
+          ],
+          "answer": "I was sick yesterday",
+          "accepted_answers": [
+            "Yesterday I was sick"
+          ],
+          "explanation": "'아팠다'는 was sick이에요. yesterday 같은 시간 표현은 보통 문장 끝에 와요."
+        },
+        {
+          "id": "u3-l2-q5",
+          "type": "fill_blank",
+          "prompt": "I'm sorry ___ I missed your class.",
+          "choices": [
+            "that",
+            "what",
+            "which",
+            "who"
+          ],
+          "answer": "that",
+          "explanation": "I'm sorry that + 문장은 '~해서 죄송합니다'예요."
+        },
+        {
+          "id": "u3-l2-q6",
+          "type": "fill_blank",
+          "prompt": "I will catch ___ on the reading.",
+          "choices": [
+            "up",
+            "on",
+            "out",
+            "off"
+          ],
+          "answer": "up",
+          "explanation": "catch up on ~은 밀린 것을 '따라잡다'예요. 빠진 수업 내용을 보충하겠다는 뜻이에요."
+        },
+        {
+          "id": "u3-l2-q7",
+          "type": "dictation",
+          "prompt": "Please let me know if I missed anything.",
+          "choices": null,
+          "answer": "Please let me know if I missed anything.",
+          "explanation": "let me know는 '알려 주세요'예요. 결석한 뒤 놓친 내용을 물을 때 써요."
+        },
+        {
+          "id": "u3-l2-q8",
+          "type": "translate",
+          "prompt": "수업에 빠져서 죄송합니다.",
+          "choices": null,
+          "answer": "I am sorry for missing class.",
+          "accepted_answers": [
+            "I am sorry for missing the class.",
+            "I am sorry that I missed class.",
+            "I am sorry that I missed the class.",
+            "Sorry for missing class.",
+            "I apologize for missing class."
+          ],
+          "explanation": "'~해서 죄송합니다'는 I am sorry for -ing예요. miss class는 '수업에 빠지다'예요."
+        }
+      ]
+    },
+    {
+      "id": "u3-l3",
+      "title": "과제·성적 문의하기",
+      "questions": [
+        {
+          "id": "u3-l3-q1",
+          "type": "meaning",
+          "prompt": "inquiry",
+          "choices": [
+            "문의",
+            "답장",
+            "불평",
+            "제출"
+          ],
+          "answer": "문의",
+          "explanation": "inquiry는 '문의, 질문'이에요. 이메일 제목에 Inquiry about ~처럼 써요."
+        },
+        {
+          "id": "u3-l3-q2",
+          "type": "meaning",
+          "prompt": "clarify",
+          "choices": [
+            "명확히 하다",
+            "줄이다",
+            "미루다",
+            "거절하다"
+          ],
+          "answer": "명확히 하다",
+          "explanation": "clarify는 헷갈리는 것을 '명확히 하다'예요. Could you clarify ~?는 다시 설명을 부탁하는 표현이에요."
+        },
+        {
+          "id": "u3-l3-q3",
+          "type": "word_order",
+          "prompt": "제 점수에 대해 질문이 있습니다.",
+          "choices": [
+            "about",
+            "I",
+            "score",
+            "have",
+            "my",
+            "a",
+            "question"
+          ],
+          "answer": "I have a question about my score",
+          "explanation": "have a question about ~는 '~에 대해 질문이 있다'예요."
+        },
+        {
+          "id": "u3-l3-q4",
+          "type": "word_order",
+          "prompt": "제가 무엇을 고쳐야 하나요?",
+          "choices": [
+            "fix",
+            "What",
+            "I",
+            "should"
+          ],
+          "answer": "What should I fix",
+          "explanation": "'무엇을 ~해야 하나요?'는 What should I ~?예요."
+        },
+        {
+          "id": "u3-l3-q5",
+          "type": "fill_blank",
+          "prompt": "I am writing ___ ask about the assignment.",
+          "choices": [
+            "to",
+            "for",
+            "and",
+            "so"
+          ],
+          "answer": "to",
+          "explanation": "I am writing to ~는 이메일을 쓰는 목적을 말하는 표현이에요. to 뒤에 동사원형이 와요."
+        },
+        {
+          "id": "u3-l3-q6",
+          "type": "fill_blank",
+          "prompt": "Could you ___ me some feedback?",
+          "choices": [
+            "give",
+            "say",
+            "tell",
+            "make"
+          ],
+          "answer": "give",
+          "explanation": "피드백을 주다는 give feedback이에요. give me some feedback처럼 받는 사람이 먼저 와요."
+        },
+        {
+          "id": "u3-l3-q7",
+          "type": "dictation",
+          "prompt": "I would like to ask about my grade.",
+          "choices": null,
+          "answer": "I would like to ask about my grade.",
+          "explanation": "I would like to ~는 I want to보다 공손한 표현이에요. grade는 '성적'이에요."
+        },
+        {
+          "id": "u3-l3-q8",
+          "type": "translate",
+          "prompt": "제가 놓친 것이 있나요?",
+          "choices": null,
+          "answer": "Did I miss anything?",
+          "accepted_answers": [
+            "Did I miss something?",
+            "Have I missed anything?",
+            "Is there anything I missed?",
+            "Was there anything I missed?"
+          ],
+          "explanation": "miss는 '놓치다'예요. 의문문에서는 something보다 anything을 자주 써요."
+        }
+      ]
+    },
+    {
+      "id": "u3-l4",
+      "title": "면담 약속 잡기",
+      "questions": [
+        {
+          "id": "u3-l4-q1",
+          "type": "meaning",
+          "prompt": "appointment",
+          "choices": [
+            "약속",
+            "과제",
+            "강의",
+            "휴가"
+          ],
+          "answer": "약속",
+          "explanation": "appointment는 시간을 정한 '약속, 예약'이에요. make an appointment는 약속을 잡는다는 뜻이에요."
+        },
+        {
+          "id": "u3-l4-q2",
+          "type": "meaning",
+          "prompt": "available",
+          "choices": [
+            "시간이 되는",
+            "바쁜",
+            "늦은",
+            "아픈"
+          ],
+          "answer": "시간이 되는",
+          "explanation": "available은 '시간이 되는'이에요. Are you available ~?로 상대의 시간을 물어요."
+        },
+        {
+          "id": "u3-l4-q3",
+          "type": "word_order",
+          "prompt": "언제 시간이 괜찮으세요?",
+          "choices": [
+            "available",
+            "When",
+            "you",
+            "are"
+          ],
+          "answer": "When are you available",
+          "explanation": "상대가 언제 시간이 되는지 물을 때 When are you available?이라고 해요."
+        },
+        {
+          "id": "u3-l4-q4",
+          "type": "word_order",
+          "prompt": "면담을 신청하고 싶습니다.",
+          "choices": [
+            "an",
+            "I",
+            "appointment",
+            "like",
+            "make",
+            "to",
+            "would"
+          ],
+          "answer": "I would like to make an appointment",
+          "explanation": "make an appointment는 '약속을 잡다'예요. I would like to로 공손하게 말해요."
+        },
+        {
+          "id": "u3-l4-q5",
+          "type": "fill_blank",
+          "prompt": "Are you available ___ Tuesday afternoon?",
+          "choices": [
+            "on",
+            "in",
+            "at",
+            "by"
+          ],
+          "answer": "on",
+          "explanation": "요일 앞에는 on을 써요. Tuesday afternoon처럼 요일에 시간대가 붙어도 on이에요."
+        },
+        {
+          "id": "u3-l4-q6",
+          "type": "fill_blank",
+          "prompt": "Does three o'clock ___ for you?",
+          "choices": [
+            "work",
+            "take",
+            "make",
+            "go"
+          ],
+          "answer": "work",
+          "explanation": "Does ~ work for you?는 '~이 괜찮으세요?'라고 시간을 맞출 때 쓰는 표현이에요."
+        },
+        {
+          "id": "u3-l4-q7",
+          "type": "dictation",
+          "prompt": "Could we meet during your office hours?",
+          "choices": null,
+          "answer": "Could we meet during your office hours?",
+          "explanation": "during은 '~ 동안에'예요. office hours는 교수님 면담 시간이에요."
+        },
+        {
+          "id": "u3-l4-q8",
+          "type": "translate",
+          "prompt": "다음 주에 찾아뵈어도 될까요?",
+          "choices": null,
+          "answer": "Can I visit you next week?",
+          "accepted_answers": [
+            "May I visit you next week?",
+            "Could I visit you next week?",
+            "Can I come to see you next week?",
+            "May I come and see you next week?",
+            "Can I see you next week?"
+          ],
+          "explanation": "허락을 구할 때 Can I ~? 또는 더 공손하게 May I ~?를 써요."
+        }
+      ]
+    }
+  ]
+}

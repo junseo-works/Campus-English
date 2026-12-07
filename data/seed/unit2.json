@@ -106,7 +106,6 @@
           "accepted_answers": [
             "What happens if I miss class?",
             "What happens if I am absent?",
-            "What happens if I'm absent?",
             "What happens if I skip a class?"
           ],
           "explanation": "'결석하다'는 miss a class 또는 be absent예요. '어떻게 되나요?'는 What happens ~?로 말해요."
@@ -319,10 +318,10 @@
           "choices": null,
           "answer": "I will make the slides.",
           "accepted_answers": [
-            "I'll make the slides.",
-            "I'll do the slides.",
             "I will do the slides.",
-            "I can make the slides."
+            "I can make the slides.",
+            "I can do the slides.",
+            "I will prepare the slides."
           ],
           "explanation": "그 자리에서 맡겠다고 할 때 I'll ~을 써요. 발표 자료 여러 장은 slides로 복수형을 써요."
         }
@@ -371,6 +370,9 @@
             "on"
           ],
           "answer": "The assignment is due on Friday",
+          "accepted_answers": [
+            "On Friday the assignment is due"
+          ],
           "explanation": "due는 '~까지 내야 하는'이에요. 요일 앞에는 on을 써요."
         },
         {

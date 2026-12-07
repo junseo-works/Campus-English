@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>레슨 · 오답 피드백</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2B4FD8}a:hover{color:#1E3AA8}
+</style>
+</helmet>
+<div style="min-height: 800px; display: flex; flex-direction: column; font-family: 'IBM Plex Sans KR', system-ui, sans-serif; color: #1B2540; background: #FFFFFF">
+
+<header style="width: 100%; max-width: 960px; box-sizing: border-box; margin: 0 auto; padding: 24px 32px; display: flex; align-items: center; gap: 20px">
+<a href="home.dc.html" aria-label="레슨 닫기" style="width: 44px; height: 44px; flex: none; border-radius: 10px; color: #5B6478; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<div aria-hidden="true" style="flex: 1; height: 12px; border-radius: 999px; background: #EDEBE5; overflow: hidden"><div style="width: 25%; height: 100%; border-radius: 999px; background: {{accent}}"></div></div>
+<p style="margin: 0; flex: none; font-size: 14px; font-weight: 600; color: #5B6478">2 / 8</p>
+</header>
+
+<main style="flex: 1; width: 100%; max-width: 720px; box-sizing: border-box; margin: 0 auto; padding: 32px 24px 40px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="padding: 4px 10px; border-radius: 999px; background: #E4EAFD; color: #1E3AA8; font-size: 13px; font-weight: 600">단어 배열</span>
+<span style="font-size: 15px; color: #5B6478">문장을 영어로 배열하세요</span>
+</div>
+<h1 lang="ko" style="margin: 0; font-size: 28px; font-weight: 700">도서관이 어디에 있나요?</h1>
+
+<div aria-label="내 답" lang="en" style="min-height: 76px; box-sizing: border-box; padding: 12px 0; border-top: 2px solid #E3E1DA; border-bottom: 2px solid #E3E1DA; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<button type="button" style="padding: 10px 16px; border-radius: 12px; border: 2px solid #E3E1DA; border-bottom-width: 4px; background: #FFFFFF; color: #1B2540; font: inherit; font-size: 18px; font-weight: 500">Where</button>
+<button type="button" style="padding: 10px 16px; border-radius: 12px; border: 2px solid #E3E1DA; border-bottom-width: 4px; background: #FFFFFF; color: #1B2540; font: inherit; font-size: 18px; font-weight: 500">the</button>
+<button type="button" style="padding: 10px 16px; border-radius: 12px; border: 2px solid #E3E1DA; border-bottom-width: 4px; background: #FFFFFF; color: #1B2540; font: inherit; font-size: 18px; font-weight: 500">library</button>
+<button type="button" style="padding: 10px 16px; border-radius: 12px; border: 2px solid #E3E1DA; border-bottom-width: 4px; background: #FFFFFF; color: #1B2540; font: inherit; font-size: 18px; font-weight: 500">is</button>
+</div>
+
+<div aria-hidden="true" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
+<span style="padding: 10px 16px; border-radius: 12px; background: #EDEBE5; color: transparent; font-size: 18px">the</span>
+<span style="padding: 10px 16px; border-radius: 12px; background: #EDEBE5; color: transparent; font-size: 18px">Where</span>
+<span style="padding: 10px 16px; border-radius: 12px; background: #EDEBE5; color: transparent; font-size: 18px">library</span>
+<span style="padding: 10px 16px; border-radius: 12px; background: #EDEBE5; color: transparent; font-size: 18px">is</span>
+</div>
+</main>
+
+<section aria-label="채점 결과" style="background: #FDEBDD; border-top: 2px solid #F3C3A3">
+<div style="max-width: 720px; box-sizing: border-box; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<div style="flex: 1 1 360px; display: flex; gap: 14px">
+<div aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: #FFFFFF; color: #C2410C; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round"><path d="M7 7l10 10M17 7L7 17"></path></svg></div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 20px; font-weight: 700; color: #9A3412">아쉬워요, 틀렸어요</p>
+<p style="margin: 0; font-size: 16px">정답: <strong lang="en">Where is the library</strong></p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #7C2D12">의문문에서는 be동사 is가 주어 the library 앞으로 나와요.</p>
+<p style="margin: 4px 0 0; font-size: 13px; font-weight: 600; color: #9A3412">↻ 이 문제는 레슨 끝에 다시 나와요.</p>
+</div>
+</div>
+<div style="display: flex; gap: 10px">
+<button type="button" style="min-height: 48px; padding: 0 18px; border-radius: 12px; border: 2px solid #E7B08C; background: #FFFFFF; color: #9A3412; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">왜 틀렸지?</button>
+<a href="result.dc.html" style="min-height: 48px; padding: 0 28px; border-radius: 12px; background: #C2410C; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none; display: flex; align-items: center">계속</a>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2B4FD8","options":["#2B4FD8","#1B2540","#0F766E"]},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#2B4FD8' };
+  }
+}
+</script>
+</body>
+</html>

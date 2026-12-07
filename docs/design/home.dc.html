@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>홈 · 학습 경로</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#2B4FD8}a:hover{color:#1E3AA8}
+</style>
+</helmet>
+<div style="min-height: 820px; display: flex; flex-wrap: wrap; font-family: 'IBM Plex Sans KR', system-ui, sans-serif; color: #1B2540; background: #F6F5F1">
+
+<nav aria-label="주 메뉴" style="flex: 1 1 220px; max-width: 240px; box-sizing: border-box; padding: 28px 16px; background: #FFFFFF; border-right: 1px solid #E3E1DA; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<div aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; letter-spacing: 0.5px">CE</div>
+<div style="font-size: 17px; font-weight: 700">캠퍼스 잉글리시</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<a href="home.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; background: #E4EAFD; color: #1B2540; font-size: 15px; font-weight: 600; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>홈</a>
+<a href="#review" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #5B6478; font-size: 15px; font-weight: 500; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"></path><path d="M21 3v5h-5"></path></svg>복습</a>
+<a href="#ai" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #5B6478; font-size: 15px; font-weight: 500; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>AI 연습</a>
+<a href="#stats" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #5B6478; font-size: 15px; font-weight: 500; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M5 20V11M12 20V4M19 20v-6"></path></svg>통계</a>
+<a href="#settings" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #5B6478; font-size: 15px; font-weight: 500; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"></path><circle cx="15" cy="6" r="2"></circle><circle cx="9" cy="12" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg>설정</a>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px 40px 48px; display: flex; flex-direction: column; gap: 28px">
+<header>
+<p style="margin: 0 0 6px; font-size: 14px; color: #5B6478">12월 7일 월요일</p>
+<h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.3px">오늘도 10분만 해볼까요?</h1>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<section aria-label="학습 경로" style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 28px; border-radius: 16px; background: #1B2540; color: #FFFFFF">
+<div>
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #AFC0F5; letter-spacing: 0.4px">유닛 1</p>
+<h2 style="margin: 0 0 6px; font-size: 22px; font-weight: 700">캠퍼스 생활</h2>
+<p style="margin: 0; font-size: 14px; color: #D5DBEA">첫 수업 자기소개, 건물 찾기, 교수님께 질문하기</p>
+</div>
+<div style="padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.14); font-size: 14px; font-weight: 600">레슨 1 / 2 완료</div>
+</div>
+
+<div style="position: relative; width: 480px; max-width: 100%; height: 410px; margin: 0 auto">
+<svg aria-hidden="true" width="480" height="410" viewBox="0 0 480 410" style="position: absolute; left: 0; top: 0; fill: none; stroke: #C3C9D8; stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round"><path d="M110 84 C110 130 220 110 220 150"></path><path d="M220 242 C220 300 110 270 110 324"></path></svg>
+
+<a href="lesson.dc.html" aria-label="레슨 1 다시 풀기" style="position: absolute; left: 74px; top: 12px; width: 72px; height: 72px; box-sizing: border-box; border-radius: 50%; background: #E4EAFD; border: 3px solid {{accent}}; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></a>
+<div style="position: absolute; left: 170px; top: 24px">
+<p style="margin: 0; font-size: 15px; font-weight: 600">레슨 1 · 첫 수업 자기소개</p>
+<p style="margin: 4px 0 0; font-size: 13px; color: #5B6478">완료 · 정답률 88%</p>
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 174px; top: 150px; width: 92px; height: 92px; border-radius: 50%; background: {{accent}}; box-shadow: 0 0 0 8px #E4EAFD; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" style="fill: currentColor"><path d="M8 5.5v13l10.5-6.5z"></path></svg></div>
+<div style="position: absolute; left: 290px; top: 132px; width: 190px; box-sizing: border-box; padding: 16px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E3E1DA; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; color: #5B6478">레슨 2 · 지금 할 차례</p>
+<p style="margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4">건물 찾기와 교수님께 질문하기</p>
+<p style="margin: 0; font-size: 13px; color: #5B6478">문제 8개 · 약 5분</p>
+<a href="lesson.dc.html" style="margin-top: 6px; min-height: 44px; border-radius: 10px; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">시작하기</a>
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 74px; top: 324px; width: 72px; height: 72px; border-radius: 50%; background: #EDEBE5; color: #8A90A0; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></div>
+<div style="position: absolute; left: 170px; top: 336px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #5B6478">유닛 2 · 잠김</p>
+<p style="margin: 4px 0 0; font-size: 13px; color: #5B6478">유닛 1을 끝내면 열려요</p>
+</div>
+</div>
+</section>
+
+<aside style="flex: 1 1 280px; max-width: 340px; display: flex; flex-direction: column; gap: 16px">
+<section aria-label="연속 학습일" style="padding: 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E1DA; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<div aria-hidden="true" style="width: 44px; height: 44px; border-radius: 12px; background: #FFF1DB; color: #B45309; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3c.8 3.2 5 5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.2 1.6 1 2.4 2 2.6-.4-3 .2-5.6 1-8z"></path></svg></div>
+<div>
+<p style="margin: 0; font-size: 13px; color: #5B6478">연속 학습일</p>
+<p style="margin: 0; font-size: 24px; font-weight: 700">5일</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; font-size: 12px; color: #5B6478">
+<div><div style="height: 26px; border-radius: 8px; background: #EDEBE5"></div><p style="margin: 6px 0 0">화</p></div>
+<div><div style="height: 26px; border-radius: 8px; background: #EDEBE5"></div><p style="margin: 6px 0 0">수</p></div>
+<div><div style="height: 26px; border-radius: 8px; background: #F2A93B"></div><p style="margin: 6px 0 0">목</p></div>
+<div><div style="height: 26px; border-radius: 8px; background: #F2A93B"></div><p style="margin: 6px 0 0">금</p></div>
+<div><div style="height: 26px; border-radius: 8px; background: #F2A93B"></div><p style="margin: 6px 0 0">토</p></div>
+<div><div style="height: 26px; border-radius: 8px; background: #F2A93B"></div><p style="margin: 6px 0 0">일</p></div>
+<div><div style="height: 26px; border-radius: 8px; background: #F2A93B"></div><p style="margin: 6px 0 0; font-weight: 700; color: #1B2540">오늘</p></div>
+</div>
+</section>
+
+<section aria-label="오늘 목표" style="padding: 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E1DA; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<p style="margin: 0; font-size: 13px; color: #5B6478">오늘 목표</p>
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #1E3AA8">오늘 70 XP</p>
+</div>
+<p style="margin: 0; font-size: 22px; font-weight: 700">3분 <span style="font-size: 15px; font-weight: 500; color: #5B6478">/ 10분</span></p>
+<div aria-hidden="true" style="height: 10px; border-radius: 999px; background: #EDEBE5; overflow: hidden"><div style="width: 30%; height: 100%; border-radius: 999px; background: {{accent}}"></div></div>
+<p style="margin: 0; font-size: 13px; color: #5B6478">7분 더 하면 오늘 목표 달성</p>
+</section>
+
+<section id="review" aria-label="복습" style="padding: 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E1DA; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 13px; color: #5B6478">다음 복습</p>
+<p style="margin: 0; font-size: 22px; font-weight: 700">내일 · 1문제</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #5B6478">틀린 문제는 1일, 3일, 7일 뒤에 다시 나와요.</p>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2B4FD8","options":["#2B4FD8","#1B2540","#0F766E"]},"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#2B4FD8' };
+  }
+}
+</script>
+</body>
+</html>

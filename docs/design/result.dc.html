@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>레슨 결과</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#2B4FD8}a:hover{color:#1E3AA8}
+</style>
+</helmet>
+<div style="min-height: 840px; box-sizing: border-box; padding: 48px 24px; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Sans KR', system-ui, sans-serif; color: #1B2540; background: #F6F5F1">
+<main style="width: 100%; max-width: 640px; box-sizing: border-box; padding: 40px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E3E1DA; display: flex; flex-direction: column; gap: 28px">
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<div aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; background: #E4EAFD; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+<h1 style="margin: 0; font-size: 32px; font-weight: 700">레슨 완료!</h1>
+<p style="margin: 0; font-size: 15px; color: #5B6478">레슨 1 · 첫 수업 자기소개</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="padding: 18px; border-radius: 14px; background: #F6F5F1">
+<p style="margin: 0; font-size: 13px; color: #5B6478">획득 XP</p>
+<p style="margin: 4px 0; font-size: 26px; font-weight: 700; color: #1E3AA8">+70 XP</p>
+<p style="margin: 0; font-size: 13px; color: #5B6478">처음에 맞힌 7문제 × 10</p>
+</div>
+<div style="padding: 18px; border-radius: 14px; background: #F6F5F1">
+<p style="margin: 0; font-size: 13px; color: #5B6478">정답률</p>
+<p style="margin: 4px 0; font-size: 26px; font-weight: 700">88%</p>
+<p style="margin: 0; font-size: 13px; color: #5B6478">8문제 중 7개</p>
+</div>
+<div style="padding: 18px; border-radius: 14px; background: #F6F5F1">
+<p style="margin: 0; font-size: 13px; color: #5B6478">걸린 시간</p>
+<p style="margin: 4px 0; font-size: 26px; font-weight: 700">3분 12초</p>
+<p style="margin: 0; font-size: 13px; color: #5B6478">오늘 목표 10분 중 3분</p>
+</div>
+<div style="padding: 18px; border-radius: 14px; background: #FFF1DB">
+<p style="margin: 0; font-size: 13px; color: #92400E">연속 학습일</p>
+<p style="margin: 4px 0; font-size: 26px; font-weight: 700">5일</p>
+<p style="margin: 0; font-size: 13px; color: #92400E">오늘도 기록했어요</p>
+</div>
+</div>
+
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 14px; border: 1px solid #E3E1DA">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="flex: none; margin-top: 2px; fill: none; stroke: #5B6478; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>
+<p style="margin: 0; font-size: 14px; line-height: 1.6">틀린 1문제는 <strong>내일</strong> 복습에 나와요. 다시 맞히면 3일 뒤, 그다음엔 7일 뒤에 한 번 더 나와요.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="home.dc.html" style="flex: 1 1 160px; min-height: 52px; box-sizing: border-box; border-radius: 12px; border: 2px solid #E3E1DA; background: #FFFFFF; color: #1B2540; font-size: 16px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">홈으로</a>
+<a href="lesson.dc.html" style="flex: 1 1 160px; min-height: 52px; box-sizing: border-box; border-radius: 12px; background: {{accent}}; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">다음 레슨</a>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2B4FD8","options":["#2B4FD8","#1B2540","#0F766E"]},"$preview":{"width":1280,"height":840}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#2B4FD8' };
+  }
+}
+</script>
+</body>
+</html>

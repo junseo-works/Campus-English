@@ -19,17 +19,6 @@ assert(grade({ answer: 'When is the assignment due?', accepted_answers: '["When\
 assert(grade({ answer: "I'm majoring in business", accepted_answers: null }, "I'm majoring in business"));
 assert(!grade({ answer: 'is', accepted_answers: null }, 'am'));
 
-// --- seed shape ---
-const TYPES = ['meaning', 'word_order', 'fill_blank', 'dictation', 'translate'];
-const seed = require('../data/seed/unit1.json');
-for (const l of seed.lessons) {
-  assert.deepStrictEqual([...new Set(l.questions.map((q) => q.type))].sort(), [...TYPES].sort(), l.title);
-  for (const q of l.questions) {
-    if (q.type === 'meaning' || q.type === 'fill_blank') assert(q.choices.includes(q.answer), q.prompt);
-    if (q.type === 'word_order') assert.deepStrictEqual([...q.choices].sort(), q.answer.split(' ').sort(), q.prompt);
-  }
-}
-
 // --- engine ---
 const db = openDb(':memory:');
 e.seedIfEmpty(db, path.join(__dirname, '..', 'data', 'seed'));
@@ -74,6 +63,18 @@ assert.strictEqual(e.getStats(db, '2026-12-08').streak, 3, 'not studied yet toda
 assert.strictEqual(e.getStats(db, '2026-12-09').streak, 0, 'missed a whole day: streak resets');
 assert.strictEqual(s.reviewDue, 0); // due tomorrow, not today
 assert.strictEqual(e.getStats(db, '2026-12-08').reviewDue, 1);
+
+// streak card: last 7 local days, oldest first
+assert.deepStrictEqual(s.week.map((w) => w.studied), [false, false, false, false, true, true, true]);
+assert.strictEqual(s.week[6].day, '2026-12-07');
+// next review: nothing due today -> earliest future day; due today -> today
+assert.deepStrictEqual(s.nextReview, { day: '2026-12-08', count: 1 });
+assert.deepStrictEqual(e.getStats(db, '2026-12-10').nextReview, { day: '2026-12-10', count: 1 });
+db.prepare('DELETE FROM review_queue').run();
+assert.strictEqual(e.getStats(db, '2026-12-07').nextReview, null);
+// path details: lesson number, question count, latest accuracy
+const pl = e.getPath(db)[0].lessons;
+assert.deepStrictEqual([pl[0].no, pl[0].questionCount, pl[0].lastAccuracy, pl[1].lastAccuracy], [1, 8, 100, null]);
 
 assert.strictEqual(e.addDays('2026-12-31', 1), '2027-01-01');
 assert.strictEqual(e.addDays('2026-03-01', -1), '2026-02-28');

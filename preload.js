@@ -1,8 +1,6 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('api', {
-  setApiKey: (key) => ipcRenderer.invoke('settings:setApiKey', key),
-  hasApiKey: () => ipcRenderer.invoke('settings:hasApiKey'),
   getPath: () => ipcRenderer.invoke('path:get'),
   getStats: () => ipcRenderer.invoke('stats:get'),
   getLessonQuestions: (lessonId) => ipcRenderer.invoke('lesson:questions', lessonId),

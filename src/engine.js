@@ -17,7 +17,7 @@ function addDays(day, n) {
   return d.toISOString().slice(0, 10);
 }
 
-// Same JSON shape as data/seed/*.json; reused in week 3 for Claude-generated units.
+// Imports one data/seed/*.json file (see test/seed.check.js for the shape).
 function insertUnit(db, { unit, lessons }) {
   db.transaction(() => {
     const order = db.prepare('SELECT COALESCE(MAX(order_index), 0) + 1 n FROM units').get().n;
@@ -46,14 +46,21 @@ function seedIfEmpty(db, dir) {
 // Units with lessons in path order. A lesson is unlocked if it is the first one or the previous one is done.
 function getPath(db) {
   const rows = db.prepare(`
-    SELECT u.id unit_id, u.title unit_title, l.id, l.title,
+    SELECT u.id unit_id, u.order_index unit_no, u.title unit_title, l.id, l.order_index no, l.title,
+           (SELECT count(*) FROM questions q WHERE q.lesson_id = l.id AND q.reported = 0) question_count,
+           (SELECT r.correct_count * 100.0 / r.total_count FROM lesson_results r
+             WHERE r.lesson_id = l.id ORDER BY r.id DESC LIMIT 1) last_accuracy,
            EXISTS (SELECT 1 FROM lesson_results r WHERE r.lesson_id = l.id) done
     FROM lessons l JOIN units u ON u.id = l.unit_id
     ORDER BY u.order_index, l.order_index`).all();
   const units = [];
   rows.forEach((r, i) => {
-    if (units.at(-1)?.id !== r.unit_id) units.push({ id: r.unit_id, title: r.unit_title, lessons: [] });
-    units.at(-1).lessons.push({ id: r.id, title: r.title, done: !!r.done, unlocked: i === 0 || !!rows[i - 1].done });
+    if (units.at(-1)?.id !== r.unit_id) units.push({ id: r.unit_id, no: r.unit_no, title: r.unit_title, lessons: [] });
+    units.at(-1).lessons.push({
+      id: r.id, no: r.no, title: r.title, questionCount: r.question_count,
+      lastAccuracy: r.last_accuracy == null ? null : Math.round(r.last_accuracy),
+      done: !!r.done, unlocked: i === 0 || !!rows[i - 1].done,
+    });
   });
   return units;
 }
@@ -71,13 +78,22 @@ function getStats(db, today = localDate()) {
   const todayRow = db.prepare(`SELECT COALESCE(SUM(xp), 0) xp, COALESCE(SUM(duration_sec), 0) sec
                                FROM lesson_results WHERE date(finished_at, 'localtime') = ?`).get(today);
   const goal = db.prepare("SELECT value FROM settings WHERE key = 'daily_goal_minutes'").pluck().get();
+  const studied = new Set(days);
+  const reviewDue = db.prepare('SELECT count(*) FROM review_queue WHERE due_date <= ?').pluck().get(today);
+  const upcoming = db.prepare(`SELECT due_date day, count(*) count FROM review_queue WHERE due_date > ?
+                               GROUP BY due_date ORDER BY due_date LIMIT 1`).get(today);
   return {
     totalXp: db.prepare('SELECT COALESCE(SUM(xp), 0) FROM lesson_results').pluck().get(),
     todayXp: todayRow.xp,
     todayMinutes: Math.floor(todayRow.sec / 60),
     dailyGoalMinutes: Number(goal) || DEFAULT_DAILY_GOAL_MIN,
     streak: streakFrom(days, today),
-    reviewDue: db.prepare('SELECT count(*) FROM review_queue WHERE due_date <= ?').pluck().get(today),
+    reviewDue,
+    // Next review day: today if anything is due (overdue included), else the earliest future day, else null.
+    nextReview: reviewDue > 0 ? { day: today, count: reviewDue } : upcoming ?? null,
+    // Last 7 local days, oldest first, for the streak card.
+    week: [6, 5, 4, 3, 2, 1, 0].map((n) => addDays(today, -n)).map((day) => ({ day, studied: studied.has(day) })),
+    today,
   };
 }
 

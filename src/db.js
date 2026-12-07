@@ -2,20 +2,21 @@ const fs = require('node:fs');
 const path = require('node:path');
 const Database = require('better-sqlite3');
 
-const SCHEMA_VERSION = 1;
+// Step N brings the DB to user_version N. A fresh DB runs all of them; an old one runs only what it lacks.
+const MIGRATIONS = ['schema.sql', 'migrate-2-seed-sync.sql'];
 
 function openDb(file) {
   const db = new Database(file);
   db.pragma('journal_mode = WAL');
   db.pragma('foreign_keys = ON');
-  // shortcut: only handles a fresh DB (version 0), add per-version ALTER steps when SCHEMA_VERSION becomes 2
-  if (db.pragma('user_version', { simple: true }) < SCHEMA_VERSION) {
+  const from = db.pragma('user_version', { simple: true });
+  MIGRATIONS.slice(from).forEach((name, i) => {
     db.transaction(() => {
-      db.exec(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
-      db.pragma(`user_version = ${SCHEMA_VERSION}`);
+      db.exec(fs.readFileSync(path.join(__dirname, name), 'utf8'));
+      db.pragma(`user_version = ${from + i + 1}`);
     })();
-  }
+  });
   return db;
 }
 
-module.exports = { openDb };
+module.exports = { openDb, SCHEMA_VERSION: MIGRATIONS.length };

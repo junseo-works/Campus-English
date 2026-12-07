@@ -21,7 +21,7 @@ function createWindow() {
 
 app.whenReady().then(() => {
   db = openDb(path.join(app.getPath('userData'), 'app.db'));
-  engine.seedIfEmpty(db, path.join(__dirname, 'data', 'seed'));
+  engine.syncSeed(db, path.join(__dirname, 'data', 'seed'));
 
   ipcMain.handle('path:get', () => engine.getPath(db));
   ipcMain.handle('stats:get', () => engine.getStats(db));

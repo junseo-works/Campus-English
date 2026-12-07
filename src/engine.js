@@ -17,41 +17,70 @@ function addDays(day, n) {
   return d.toISOString().slice(0, 10);
 }
 
-// Imports one data/seed/*.json file (see test/seed.check.js for the shape).
-function insertUnit(db, { unit, lessons }) {
-  db.transaction(() => {
-    const order = db.prepare('SELECT COALESCE(MAX(order_index), 0) + 1 n FROM units').get().n;
-    const unitId = db.prepare('INSERT INTO units (order_index, title, topic) VALUES (?, ?, ?)')
-      .run(order, unit.title, unit.topic).lastInsertRowid;
-    const insLesson = db.prepare('INSERT INTO lessons (unit_id, order_index, title) VALUES (?, ?, ?)');
-    const insQ = db.prepare(`INSERT INTO questions (lesson_id, type, prompt, choices, answer, accepted_answers, explanation)
-                             VALUES (?, ?, ?, ?, ?, ?, ?)`);
-    lessons.forEach((l, i) => {
-      const lessonId = insLesson.run(unitId, i + 1, l.title).lastInsertRowid;
-      for (const q of l.questions) {
-        insQ.run(lessonId, q.type, q.prompt, q.choices ? JSON.stringify(q.choices) : null, q.answer,
-          q.accepted_answers ? JSON.stringify(q.accepted_answers) : null, q.explanation ?? null);
-      }
-    });
-  })();
+// data/seed: version.json plus one file per unit, in file-name order (unit1, unit2, ... unit10).
+function readSeed(dir) {
+  const { version } = JSON.parse(fs.readFileSync(path.join(dir, 'version.json'), 'utf8'));
+  const units = fs.readdirSync(dir)
+    .filter((f) => f.endsWith('.json') && f !== 'version.json')
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+  return { version: String(version), units };
 }
 
-function seedIfEmpty(db, dir) {
-  if (db.prepare('SELECT count(*) n FROM units').get().n > 0) return;
-  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
-    insertUnit(db, JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
-  }
+// Brings the DB in line with data/seed when the content version changes. Rows are matched by seed id:
+// new ids are added, existing ones updated in place (same DB id, so attempts/results/review rows stay linked),
+// and ids no longer in data/seed are hidden, never deleted. `reported` is left as the user set it.
+function syncSeed(db, dir) {
+  const { version, units } = readSeed(dir);
+  if (db.prepare("SELECT value FROM settings WHERE key = 'content_version'").pluck().get() === version) return false;
+
+  const upsertUnit = db.prepare(`
+    INSERT INTO units (seed_id, order_index, title, topic) VALUES (?, ?, ?, ?)
+    ON CONFLICT(seed_id) DO UPDATE SET order_index = excluded.order_index, title = excluded.title, topic = excluded.topic, hidden = 0
+    RETURNING id`);
+  const upsertLesson = db.prepare(`
+    INSERT INTO lessons (seed_id, unit_id, order_index, title) VALUES (?, ?, ?, ?)
+    ON CONFLICT(seed_id) DO UPDATE SET unit_id = excluded.unit_id, order_index = excluded.order_index, title = excluded.title, hidden = 0
+    RETURNING id`);
+  const upsertQuestion = db.prepare(`
+    INSERT INTO questions (seed_id, lesson_id, order_index, type, prompt, choices, answer, accepted_answers, explanation)
+    VALUES (@id, @lessonId, @order, @type, @prompt, @choices, @answer, @accepted, @explanation)
+    ON CONFLICT(seed_id) DO UPDATE SET lesson_id = excluded.lesson_id, order_index = excluded.order_index, type = excluded.type,
+      prompt = excluded.prompt, choices = excluded.choices, answer = excluded.answer,
+      accepted_answers = excluded.accepted_answers, explanation = excluded.explanation, hidden = 0`);
+
+  db.transaction(() => {
+    // Negative order frees the UNIQUE order slots so units and lessons can be reordered; hide all, then unhide what is in seed.
+    db.exec(`UPDATE units SET order_index = -id, hidden = 1;
+             UPDATE lessons SET order_index = -id, hidden = 1;
+             UPDATE questions SET hidden = 1;`);
+    units.forEach(({ unit, lessons }, ui) => {
+      const unitId = upsertUnit.get(unit.id, ui + 1, unit.title, unit.topic).id;
+      lessons.forEach((l, li) => {
+        const lessonId = upsertLesson.get(l.id, unitId, li + 1, l.title).id;
+        l.questions.forEach((q, qi) => upsertQuestion.run({
+          id: q.id, lessonId, order: qi + 1, type: q.type, prompt: q.prompt,
+          choices: q.choices ? JSON.stringify(q.choices) : null, answer: q.answer,
+          accepted: q.accepted_answers ? JSON.stringify(q.accepted_answers) : null, explanation: q.explanation ?? null,
+        }));
+      });
+    });
+    db.prepare(`INSERT INTO settings (key, value) VALUES ('content_version', ?)
+                ON CONFLICT(key) DO UPDATE SET value = excluded.value`).run(version);
+  })();
+  return true;
 }
 
 // Units with lessons in path order. A lesson is unlocked if it is the first one or the previous one is done.
 function getPath(db) {
   const rows = db.prepare(`
     SELECT u.id unit_id, u.order_index unit_no, u.title unit_title, l.id, l.order_index no, l.title,
-           (SELECT count(*) FROM questions q WHERE q.lesson_id = l.id AND q.reported = 0) question_count,
+           (SELECT count(*) FROM questions q WHERE q.lesson_id = l.id AND q.reported = 0 AND q.hidden = 0) question_count,
            (SELECT r.correct_count * 100.0 / r.total_count FROM lesson_results r
              WHERE r.lesson_id = l.id ORDER BY r.id DESC LIMIT 1) last_accuracy,
            EXISTS (SELECT 1 FROM lesson_results r WHERE r.lesson_id = l.id) done
     FROM lessons l JOIN units u ON u.id = l.unit_id
+    WHERE u.hidden = 0 AND l.hidden = 0
     ORDER BY u.order_index, l.order_index`).all();
   const units = [];
   rows.forEach((r, i) => {
@@ -79,9 +108,11 @@ function getStats(db, today = localDate()) {
                                FROM lesson_results WHERE date(finished_at, 'localtime') = ?`).get(today);
   const goal = db.prepare("SELECT value FROM settings WHERE key = 'daily_goal_minutes'").pluck().get();
   const studied = new Set(days);
-  const reviewDue = db.prepare('SELECT count(*) FROM review_queue WHERE due_date <= ?').pluck().get(today);
-  const upcoming = db.prepare(`SELECT due_date day, count(*) count FROM review_queue WHERE due_date > ?
-                               GROUP BY due_date ORDER BY due_date LIMIT 1`).get(today);
+  // Hidden questions keep their review rows but are not counted: they can no longer be shown.
+  const visibleQueue = 'review_queue rq JOIN questions q ON q.id = rq.question_id AND q.hidden = 0';
+  const reviewDue = db.prepare(`SELECT count(*) FROM ${visibleQueue} WHERE rq.due_date <= ?`).pluck().get(today);
+  const upcoming = db.prepare(`SELECT rq.due_date day, count(*) count FROM ${visibleQueue} WHERE rq.due_date > ?
+                               GROUP BY rq.due_date ORDER BY rq.due_date LIMIT 1`).get(today);
   return {
     totalXp: db.prepare('SELECT COALESCE(SUM(xp), 0) FROM lesson_results').pluck().get(),
     todayXp: todayRow.xp,
@@ -99,7 +130,7 @@ function getStats(db, today = localDate()) {
 
 // Answers stay in the main process; the renderer only gets what it needs to draw the question.
 function getLessonQuestions(db, lessonId) {
-  return db.prepare('SELECT id, type, prompt, choices FROM questions WHERE lesson_id = ? AND reported = 0 ORDER BY id')
+  return db.prepare('SELECT id, type, prompt, choices FROM questions WHERE lesson_id = ? AND reported = 0 AND hidden = 0 ORDER BY order_index, id')
     .all(lessonId)
     .map((q) => ({ ...q, prompt: q.type === 'dictation' ? null : q.prompt, speak: q.type === 'dictation' ? q.prompt : null, choices: JSON.parse(q.choices) }));
 }
@@ -129,4 +160,4 @@ function finishLesson(db, lessonId, { correctCount, totalCount, durationSec }) {
   return { xp, ...getStats(db) };
 }
 
-module.exports = { localDate, addDays, insertUnit, seedIfEmpty, getPath, getStats, getLessonQuestions, submitAnswer, finishLesson, streakFrom };
+module.exports = { localDate, addDays, readSeed, syncSeed, getPath, getStats, getLessonQuestions, submitAnswer, finishLesson, streakFrom };

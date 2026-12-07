@@ -1,48 +1,442 @@
 {
-  "unit": { "title": "캠퍼스 첫걸음", "topic": "대학 캠퍼스 생활" },
+  "unit": {
+    "id": "u1",
+    "title": "캠퍼스 첫걸음",
+    "topic": "대학 캠퍼스 생활"
+  },
   "lessons": [
     {
+      "id": "u1-l1",
       "title": "첫 수업 자기소개",
       "questions": [
-        { "type": "meaning", "prompt": "major", "choices": ["전공", "과제", "학기", "강의실"], "answer": "전공",
-          "explanation": "major는 대학에서의 '전공'이에요. I'm majoring in ~(~을 전공하고 있어요)처럼 동사로도 써요." },
-        { "type": "meaning", "prompt": "freshman", "choices": ["1학년 학생", "졸업생", "교수", "조교"], "answer": "1학년 학생",
-          "explanation": "freshman은 대학 1학년 학생이에요. 2학년은 sophomore라고 해요." },
-        { "type": "word_order", "prompt": "저는 경영학을 전공하고 있어요.", "choices": ["in", "business", "I'm", "majoring"], "answer": "I'm majoring in business",
-          "explanation": "'~을 전공하다'는 major in ~이에요. 지금 하고 있는 일이라 I'm majoring으로 써요." },
-        { "type": "word_order", "prompt": "만나서 반가워요.", "choices": ["meet", "Nice", "you", "to"], "answer": "Nice to meet you",
-          "explanation": "처음 만난 사람에게 하는 인사예요. It's nice to meet you에서 It's를 줄인 말이에요." },
-        { "type": "fill_blank", "prompt": "My name ___ Minjun.", "choices": ["is", "am", "are", "be"], "answer": "is",
-          "explanation": "주어 My name은 3인칭 단수라서 be동사는 is를 써요." },
-        { "type": "fill_blank", "prompt": "I ___ from Busan.", "choices": ["am", "is", "are", "do"], "answer": "am",
-          "explanation": "주어가 I일 때 be동사는 am이에요. be from ~은 '~ 출신이다'라는 뜻이에요." },
-        { "type": "dictation", "prompt": "I am a first-year student.", "choices": null, "answer": "I am a first-year student.",
-          "explanation": "first-year student는 1학년 학생이라는 뜻으로 freshman과 같아요." },
-        { "type": "translate", "prompt": "제 취미는 축구예요.", "choices": null, "answer": "My hobby is playing soccer.",
-          "accepted_answers": ["My hobby is soccer.", "My hobby is football.", "My hobby is playing football."],
-          "explanation": "'제 취미는 ~예요'는 My hobby is ~로 말해요. My hobby is soccer.도 맞아요." }
+        {
+          "id": "u1-l1-q1",
+          "type": "meaning",
+          "prompt": "major",
+          "choices": [
+            "전공",
+            "과제",
+            "학기",
+            "강의실"
+          ],
+          "answer": "전공",
+          "explanation": "major는 대학에서의 '전공'이에요. I'm majoring in ~(~을 전공하고 있어요)처럼 동사로도 써요."
+        },
+        {
+          "id": "u1-l1-q2",
+          "type": "meaning",
+          "prompt": "freshman",
+          "choices": [
+            "1학년 학생",
+            "졸업생",
+            "교수",
+            "조교"
+          ],
+          "answer": "1학년 학생",
+          "explanation": "freshman은 대학 1학년 학생이에요. 2학년은 sophomore라고 해요."
+        },
+        {
+          "id": "u1-l1-q3",
+          "type": "word_order",
+          "prompt": "저는 경영학을 전공하고 있어요.",
+          "choices": [
+            "in",
+            "business",
+            "I'm",
+            "majoring"
+          ],
+          "answer": "I'm majoring in business",
+          "explanation": "'~을 전공하다'는 major in ~이에요. 지금 하고 있는 일이라 I'm majoring으로 써요."
+        },
+        {
+          "id": "u1-l1-q4",
+          "type": "word_order",
+          "prompt": "만나서 반가워요.",
+          "choices": [
+            "meet",
+            "Nice",
+            "you",
+            "to"
+          ],
+          "answer": "Nice to meet you",
+          "explanation": "처음 만난 사람에게 하는 인사예요. It's nice to meet you에서 It's를 줄인 말이에요."
+        },
+        {
+          "id": "u1-l1-q5",
+          "type": "fill_blank",
+          "prompt": "My name ___ Minjun.",
+          "choices": [
+            "is",
+            "am",
+            "are",
+            "be"
+          ],
+          "answer": "is",
+          "explanation": "주어 My name은 3인칭 단수라서 be동사는 is를 써요."
+        },
+        {
+          "id": "u1-l1-q6",
+          "type": "fill_blank",
+          "prompt": "I ___ from Busan.",
+          "choices": [
+            "am",
+            "is",
+            "are",
+            "do"
+          ],
+          "answer": "am",
+          "explanation": "주어가 I일 때 be동사는 am이에요. be from ~은 '~ 출신이다'라는 뜻이에요."
+        },
+        {
+          "id": "u1-l1-q7",
+          "type": "dictation",
+          "prompt": "I am a first-year student.",
+          "choices": null,
+          "answer": "I am a first-year student.",
+          "explanation": "first-year student는 1학년 학생이라는 뜻으로 freshman과 같아요."
+        },
+        {
+          "id": "u1-l1-q8",
+          "type": "translate",
+          "prompt": "제 취미는 축구예요.",
+          "choices": null,
+          "answer": "My hobby is playing soccer.",
+          "accepted_answers": [
+            "My hobby is soccer.",
+            "My hobby is football.",
+            "My hobby is playing football."
+          ],
+          "explanation": "'제 취미는 ~예요'는 My hobby is ~로 말해요. My hobby is soccer.도 맞아요."
+        }
       ]
     },
     {
+      "id": "u1-l2",
       "title": "건물 찾기와 교수님께 질문하기",
       "questions": [
-        { "type": "meaning", "prompt": "library", "choices": ["도서관", "기숙사", "학생 식당", "체육관"], "answer": "도서관",
-          "explanation": "library는 도서관이에요. 기숙사는 dormitory(dorm), 학생 식당은 cafeteria예요." },
-        { "type": "meaning", "prompt": "office hours", "choices": ["교수님 면담 시간", "수업 시간", "시험 기간", "점심 시간"], "answer": "교수님 면담 시간",
-          "explanation": "office hours는 교수님이 연구실에서 학생 질문을 받는 시간이에요." },
-        { "type": "word_order", "prompt": "도서관이 어디에 있나요?", "choices": ["the", "Where", "library", "is"], "answer": "Where is the library",
-          "explanation": "위치를 물을 때는 Where is + 장소?로 말해요." },
-        { "type": "word_order", "prompt": "질문 하나 해도 될까요?", "choices": ["ask", "Can", "question", "I", "a"], "answer": "Can I ask a question",
-          "explanation": "허락을 구할 때는 Can I ~?를 써요. 더 공손하게는 May I ~?라고 해요." },
-        { "type": "fill_blank", "prompt": "The cafeteria is ___ to the library.", "choices": ["next", "in", "on", "at"], "answer": "next",
-          "explanation": "next to ~는 '~ 바로 옆에'라는 뜻이에요." },
-        { "type": "fill_blank", "prompt": "Could you ___ that again, please?", "choices": ["say", "tell", "talk", "speak"], "answer": "say",
-          "explanation": "말한 내용을 다시 해 달라고 할 때는 say that again이에요. tell은 tell me처럼 듣는 사람이 와야 해요." },
-        { "type": "dictation", "prompt": "Go straight and turn left.", "choices": null, "answer": "Go straight and turn left.",
-          "explanation": "길을 알려줄 때 자주 쓰는 표현이에요. turn right는 오른쪽으로 돌라는 뜻이에요." },
-        { "type": "translate", "prompt": "과제 마감일이 언제예요?", "choices": null, "answer": "When is the assignment due?",
-          "accepted_answers": ["When's the assignment due?", "When is the homework due?", "When is the deadline for the assignment?", "When is the assignment deadline?"],
-          "explanation": "due는 '~까지 내야 하는'이라는 뜻이에요. When is the deadline for the assignment?도 맞아요." }
+        {
+          "id": "u1-l2-q1",
+          "type": "meaning",
+          "prompt": "library",
+          "choices": [
+            "도서관",
+            "기숙사",
+            "학생 식당",
+            "체육관"
+          ],
+          "answer": "도서관",
+          "explanation": "library는 도서관이에요. 기숙사는 dormitory(dorm), 학생 식당은 cafeteria예요."
+        },
+        {
+          "id": "u1-l2-q2",
+          "type": "meaning",
+          "prompt": "office hours",
+          "choices": [
+            "교수님 면담 시간",
+            "수업 시간",
+            "시험 기간",
+            "점심 시간"
+          ],
+          "answer": "교수님 면담 시간",
+          "explanation": "office hours는 교수님이 연구실에서 학생 질문을 받는 시간이에요."
+        },
+        {
+          "id": "u1-l2-q3",
+          "type": "word_order",
+          "prompt": "도서관이 어디에 있나요?",
+          "choices": [
+            "the",
+            "Where",
+            "library",
+            "is"
+          ],
+          "answer": "Where is the library",
+          "explanation": "위치를 물을 때는 Where is + 장소?로 말해요."
+        },
+        {
+          "id": "u1-l2-q4",
+          "type": "word_order",
+          "prompt": "질문 하나 해도 될까요?",
+          "choices": [
+            "ask",
+            "Can",
+            "question",
+            "I",
+            "a"
+          ],
+          "answer": "Can I ask a question",
+          "explanation": "허락을 구할 때는 Can I ~?를 써요. 더 공손하게는 May I ~?라고 해요."
+        },
+        {
+          "id": "u1-l2-q5",
+          "type": "fill_blank",
+          "prompt": "The cafeteria is ___ to the library.",
+          "choices": [
+            "next",
+            "in",
+            "on",
+            "at"
+          ],
+          "answer": "next",
+          "explanation": "next to ~는 '~ 바로 옆에'라는 뜻이에요."
+        },
+        {
+          "id": "u1-l2-q6",
+          "type": "fill_blank",
+          "prompt": "Could you ___ that again, please?",
+          "choices": [
+            "say",
+            "tell",
+            "talk",
+            "speak"
+          ],
+          "answer": "say",
+          "explanation": "말한 내용을 다시 해 달라고 할 때는 say that again이에요. tell은 tell me처럼 듣는 사람이 와야 해요."
+        },
+        {
+          "id": "u1-l2-q7",
+          "type": "dictation",
+          "prompt": "Go straight and turn left.",
+          "choices": null,
+          "answer": "Go straight and turn left.",
+          "explanation": "길을 알려줄 때 자주 쓰는 표현이에요. turn right는 오른쪽으로 돌라는 뜻이에요."
+        },
+        {
+          "id": "u1-l2-q8",
+          "type": "translate",
+          "prompt": "과제 마감일이 언제예요?",
+          "choices": null,
+          "answer": "When is the assignment due?",
+          "accepted_answers": [
+            "When's the assignment due?",
+            "When is the homework due?",
+            "When is the deadline for the assignment?",
+            "When is the assignment deadline?"
+          ],
+          "explanation": "due는 '~까지 내야 하는'이라는 뜻이에요. When is the deadline for the assignment?도 맞아요."
+        }
+      ]
+    },
+    {
+      "id": "u1-l3",
+      "title": "도서관과 학생증 이용하기",
+      "questions": [
+        {
+          "id": "u1-l3-q1",
+          "type": "meaning",
+          "prompt": "student ID card",
+          "choices": [
+            "학생증",
+            "성적표",
+            "수강 신청서",
+            "기숙사 열쇠"
+          ],
+          "answer": "학생증",
+          "explanation": "student ID card는 학생증이에요. 줄여서 student ID라고도 해요."
+        },
+        {
+          "id": "u1-l3-q2",
+          "type": "meaning",
+          "prompt": "borrow",
+          "choices": [
+            "빌리다",
+            "돌려주다",
+            "사다",
+            "잃어버리다"
+          ],
+          "answer": "빌리다",
+          "explanation": "borrow는 '빌리다'예요. 돌려주는 것은 return이에요."
+        },
+        {
+          "id": "u1-l3-q3",
+          "type": "word_order",
+          "prompt": "이 책을 빌릴 수 있나요?",
+          "choices": [
+            "borrow",
+            "book",
+            "Can",
+            "this",
+            "I"
+          ],
+          "answer": "Can I borrow this book",
+          "explanation": "허락을 구할 때는 Can I ~?로 물어요. borrow 뒤에 빌릴 물건이 와요."
+        },
+        {
+          "id": "u1-l3-q4",
+          "type": "word_order",
+          "prompt": "책은 언제 반납해야 하나요?",
+          "choices": [
+            "return",
+            "When",
+            "the",
+            "should",
+            "book",
+            "I"
+          ],
+          "answer": "When should I return the book",
+          "explanation": "'언제 ~해야 하나요?'는 When should I ~?예요. return은 '반납하다'라는 뜻이에요."
+        },
+        {
+          "id": "u1-l3-q5",
+          "type": "fill_blank",
+          "prompt": "You can borrow up ___ five books.",
+          "choices": [
+            "to",
+            "for",
+            "at",
+            "in"
+          ],
+          "answer": "to",
+          "explanation": "up to ~는 '최대 ~까지'라는 뜻이에요."
+        },
+        {
+          "id": "u1-l3-q6",
+          "type": "fill_blank",
+          "prompt": "Please show ___ your student ID.",
+          "choices": [
+            "me",
+            "I",
+            "my",
+            "mine"
+          ],
+          "answer": "me",
+          "explanation": "show 뒤에는 보여 줄 사람이 목적격으로 와요. I가 아니라 me를 써요."
+        },
+        {
+          "id": "u1-l3-q7",
+          "type": "dictation",
+          "prompt": "Please keep quiet in the library.",
+          "choices": null,
+          "answer": "Please keep quiet in the library.",
+          "explanation": "keep quiet는 '조용히 하다'예요. 도서관 안내문에 자주 나와요."
+        },
+        {
+          "id": "u1-l3-q8",
+          "type": "translate",
+          "prompt": "학생증을 잃어버렸어요.",
+          "choices": null,
+          "answer": "I lost my student ID card.",
+          "accepted_answers": [
+            "I lost my student ID.",
+            "I've lost my student ID card.",
+            "I have lost my student ID card.",
+            "I've lost my student ID.",
+            "I lost my ID card."
+          ],
+          "explanation": "'잃어버리다'는 lose이고 과거형은 lost예요. 지금 없다는 뜻을 살려 I've lost ~라고 해도 돼요."
+        }
+      ]
+    },
+    {
+      "id": "u1-l4",
+      "title": "동아리 가입과 새 친구 사귀기",
+      "questions": [
+        {
+          "id": "u1-l4-q1",
+          "type": "meaning",
+          "prompt": "club",
+          "choices": [
+            "동아리",
+            "강의",
+            "학과",
+            "장학금"
+          ],
+          "answer": "동아리",
+          "explanation": "대학 동아리는 club이에요. 운동 동아리는 sports club이라고 해요."
+        },
+        {
+          "id": "u1-l4-q2",
+          "type": "meaning",
+          "prompt": "join",
+          "choices": [
+            "가입하다",
+            "그만두다",
+            "구경하다",
+            "기다리다"
+          ],
+          "answer": "가입하다",
+          "explanation": "join은 '가입하다, 함께하다'예요. join a club은 동아리에 가입한다는 뜻이에요."
+        },
+        {
+          "id": "u1-l4-q3",
+          "type": "word_order",
+          "prompt": "저는 사진 동아리에 가입하고 싶어요.",
+          "choices": [
+            "join",
+            "the",
+            "I",
+            "club",
+            "want",
+            "photo",
+            "to"
+          ],
+          "answer": "I want to join the photo club",
+          "explanation": "'~하고 싶어요'는 I want to ~예요. join 뒤에 바로 동아리 이름이 와요."
+        },
+        {
+          "id": "u1-l4-q4",
+          "type": "word_order",
+          "prompt": "우리 같이 점심 먹을래요?",
+          "choices": [
+            "lunch",
+            "Do",
+            "together",
+            "to",
+            "you",
+            "have",
+            "want"
+          ],
+          "answer": "Do you want to have lunch together",
+          "explanation": "상대에게 무언가를 함께하자고 할 때 Do you want to ~?를 써요."
+        },
+        {
+          "id": "u1-l4-q5",
+          "type": "fill_blank",
+          "prompt": "We meet ___ Friday evening.",
+          "choices": [
+            "on",
+            "in",
+            "at",
+            "to"
+          ],
+          "answer": "on",
+          "explanation": "요일 앞에는 on을 써요. Friday evening처럼 요일에 시간대가 붙어도 on이에요."
+        },
+        {
+          "id": "u1-l4-q6",
+          "type": "fill_blank",
+          "prompt": "What ___ you do for fun?",
+          "choices": [
+            "do",
+            "are",
+            "is",
+            "does"
+          ],
+          "answer": "do",
+          "explanation": "일반동사 의문문에서 주어가 you이면 do를 써요. 취미를 물을 때 자주 쓰는 표현이에요."
+        },
+        {
+          "id": "u1-l4-q7",
+          "type": "dictation",
+          "prompt": "Are you a member of this club?",
+          "choices": null,
+          "answer": "Are you a member of this club?",
+          "explanation": "member는 '회원'이에요. a member of ~는 '~의 회원'이라는 뜻이에요."
+        },
+        {
+          "id": "u1-l4-q8",
+          "type": "translate",
+          "prompt": "주말에 시간 있어요?",
+          "choices": null,
+          "answer": "Are you free this weekend?",
+          "accepted_answers": [
+            "Are you free on the weekend?",
+            "Do you have time this weekend?",
+            "Do you have time on the weekend?",
+            "Are you free on weekends?"
+          ],
+          "explanation": "시간이 있는지 물을 때는 Are you free?를 써요. Do you have time?도 같은 뜻이에요."
+        }
       ]
     }
   ]

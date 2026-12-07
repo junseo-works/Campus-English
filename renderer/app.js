@@ -25,7 +25,6 @@ function svg(tag, attrs = {}, ...children) {
 const ICONS = {
   home: [1.8, ['path', { d: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' }]],
   review: [1.8, ['path', { d: 'M21 12a9 9 0 1 1-2.6-6.4L21 8' }], ['path', { d: 'M21 3v5h-5' }]],
-  ai: [1.8, ['path', { d: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z' }]],
   stats: [1.8, ['path', { d: 'M5 20V11M12 20V4M19 20v-6' }]],
   settings: [1.8, ['path', { d: 'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1' }],
     ['circle', { cx: 15, cy: 6, r: 2 }], ['circle', { cx: 9, cy: 12, r: 2 }], ['circle', { cx: 17, cy: 18, r: 2 }]],
@@ -67,7 +66,7 @@ const localDay = (day) => new Date(`${day}T00:00:00`);
 const WEEKDAY = '일월화수목금토';
 
 // ---------- Home ----------
-const MENU = [['home', '홈'], ['review', '복습'], ['ai', 'AI 연습'], ['stats', '통계'], ['settings', '설정']];
+const MENU = [['home', '홈'], ['review', '복습'], ['stats', '통계'], ['settings', '설정']];
 
 function sidebar() {
   return h('nav', { class: 'sidebar', 'aria-label': '주 메뉴' },
@@ -81,7 +80,7 @@ function sidebar() {
 // Zigzag path. Centers alternate between x=110 and x=220, one row every 156px (geometry from home.dc.html).
 const PATH_W = 480;
 const ROW = 156;
-function lessonPath(lessons, currentId) {
+function lessonPath(lessons, currentId, unitNo) {
   // The row after the current lesson drops further so the dotted line clears the lesson card.
   let cy = 48 - ROW;
   const nodes = lessons.map((l, i) => {
@@ -100,7 +99,7 @@ function lessonPath(lessons, currentId) {
       return svg('path', { d: `M${a.cx} ${y1} C${a.cx} ${y1 + 46} ${b.cx} ${y2 - 40} ${b.cx} ${y2}` });
     }));
 
-  const parts = nodes.flatMap(({ l, state, cx, cy, r }) => {
+  const parts = nodes.flatMap(({ l, state, cx, cy, r }, i) => {
     const name = `레슨 ${l.no} · ${l.title}`;
     const circle = at(cx - r, cy - r);
     if (state === 'done') {
@@ -125,7 +124,7 @@ function lessonPath(lessons, currentId) {
       h('div', { class: 'node node-locked', style: circle, 'aria-hidden': 'true' }, icon('lock', 26)),
       h('div', { class: 'node-label', style: at(cx + r + 24, cy - 24) },
         h('p', { class: 'node-title quiet' }, `레슨 ${l.no} · 잠김`),
-        h('p', { class: 'node-sub' }, '앞 레슨을 끝내면 열려요')),
+        h('p', { class: 'node-sub' }, i === 0 && unitNo > 1 ? `유닛 ${unitNo - 1} 완료 후 열려요` : '앞 레슨을 끝내면 열려요')),
     ];
   });
 
@@ -141,7 +140,7 @@ function unitSection(u, currentId) {
         h('h2', { class: 'unit-title' }, u.title),
         h('p', { class: 'unit-desc' }, u.lessons.map((l) => l.title).join(', '))),
       h('div', { class: 'unit-badge' }, `레슨 ${done} / ${u.lessons.length} 완료`)),
-    lessonPath(u.lessons, currentId),
+    lessonPath(u.lessons, currentId, u.no),
   );
 }
 

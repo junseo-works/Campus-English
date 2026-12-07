@@ -3,11 +3,11 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { openDb } = require('../src/db');
+const { openDb, SCHEMA_VERSION } = require('../src/db');
 
 const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ce-')), 'test.db');
 let db = openDb(file);
-assert.strictEqual(db.pragma('user_version', { simple: true }), 1);
+assert.strictEqual(db.pragma('user_version', { simple: true }), SCHEMA_VERSION);
 db.close();
 db = openDb(file); // reopening must not re-run the schema
 

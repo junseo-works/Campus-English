@@ -18,12 +18,30 @@ assert(!grade(dictation, 'I am a firstyear student'));
 assert(grade({ answer: 'When is the assignment due?', accepted_answers: '["When\'s the assignment due?"]' }, 'When’s the assignment due')); // curly apostrophe
 assert(grade({ answer: "I'm majoring in business", accepted_answers: null }, "I'm majoring in business"));
 assert(!grade({ answer: 'is', accepted_answers: null }, 'am'));
+// contractions are expanded on both sides
+const g = (answer, given) => grade({ answer, accepted_answers: null }, given);
+assert(g('I will make the slides.', "I'll make the slides"));
+assert(g("I'll make the slides.", 'I will make the slides'));
+assert(g("I'm majoring in business", 'I am majoring in business'));
+assert(g('I do not know.', "I don't know"));
+assert(g('I cannot come.', "I can't come"));
+assert(g('I cannot come.', 'I can not come'));
+assert(g('I will not be late.', "I won't be late"));
+assert(g('It is due on Friday.', 'It’s due on Friday')); // curly apostrophe
+assert(g('What is your major?', "What's your major?"));
+assert(g("Let's make a group chat.", 'Let us make a group chat'));
+assert(g("I've lost my student ID.", 'I have lost my student ID'));
+assert(g('We are late.', "We're late"));
+assert(!g("This is Minjun's book.", 'This is Minjun is book'), "possessive 's is not 'is'");
+assert(!g('I will make the slides.', "I'd make the slides"));
 
 // --- engine ---
 const db = openDb(':memory:');
-e.seedIfEmpty(db, path.join(__dirname, '..', 'data', 'seed'));
-e.seedIfEmpty(db, path.join(__dirname, '..', 'data', 'seed')); // second call is a no-op
-assert.strictEqual(db.prepare('SELECT count(*) FROM questions').pluck().get(), 16);
+const seedDir = path.join(__dirname, '..', 'data', 'seed');
+e.syncSeed(db, seedDir);
+const seedQuestions = e.readSeed(seedDir).units.flatMap((u) => u.lessons.flatMap((l) => l.questions)).length;
+assert.strictEqual(db.prepare('SELECT count(*) FROM questions').pluck().get(), seedQuestions);
+assert.deepStrictEqual(db.prepare('SELECT title FROM units ORDER BY order_index').pluck().all(), ['캠퍼스 첫걸음', '수업 시간 영어']);
 
 let [unit] = e.getPath(db);
 const [l1, l2] = unit.lessons;

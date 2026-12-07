@@ -38,10 +38,25 @@ function checkQuestion(q, err) {
   }
 }
 
+// Ids are the sync key (engine.syncSeed): never change or reuse one. A new question gets a new id.
+const ID = { unit: /^u\d+$/, lesson: /^u\d+-l\d+$/, question: /^u\d+-l\d+-q\d+$/ };
+
 function checkSeedDir(dir) {
   const errors = [];
   const seen = new Map(); // type + normalized prompt -> location
-  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
+  const ids = new Map(); // id -> location
+  const checkId = (kind, id, at) => {
+    if (typeof id !== 'string' || !ID[kind].test(id)) return errors.push(`${at}: id 형식 오류 ${JSON.stringify(id)} (예: ${{ unit: 'u2', lesson: 'u2-l3', question: 'u2-l3-q5' }[kind]})`);
+    if (ids.has(id)) errors.push(`${at}: id ${id}가 ${ids.get(id)}와 겹침`);
+    else ids.set(id, at);
+  };
+  try {
+    const { version } = JSON.parse(fs.readFileSync(path.join(dir, 'version.json'), 'utf8'));
+    if (!Number.isInteger(version) || version < 1) errors.push('version.json: version은 1 이상의 정수여야 함');
+  } catch (e) {
+    errors.push(`version.json: 없거나 읽을 수 없음 (${e.message})`);
+  }
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'version.json').sort()) {
     let data;
     try {
       data = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
@@ -50,6 +65,7 @@ function checkSeedDir(dir) {
       continue;
     }
     if (!isText(data.unit?.title) || !isText(data.unit?.topic)) errors.push(`${file}: unit.title, unit.topic이 필요함`);
+    checkId('unit', data.unit?.id, `${file} 유닛`);
     if (!Array.isArray(data.lessons) || data.lessons.length === 0) {
       errors.push(`${file}: lessons가 비어 있음`);
       continue;
@@ -57,6 +73,7 @@ function checkSeedDir(dir) {
     data.lessons.forEach((lesson, li) => {
       const where = `${file} 레슨 ${li + 1}`;
       if (!isText(lesson.title)) errors.push(`${where}: title이 비어 있음`);
+      checkId('lesson', lesson.id, where);
       const qs = Array.isArray(lesson.questions) ? lesson.questions : [];
       if (qs.length !== QUESTIONS_PER_LESSON) errors.push(`${where}: 문제가 ${QUESTIONS_PER_LESSON}개가 아님 (${qs.length}개)`);
       const missing = TYPES.filter((t) => !qs.some((q) => q.type === t));
@@ -64,6 +81,7 @@ function checkSeedDir(dir) {
       qs.forEach((q, qi) => {
         const at = `${where} 문제 ${qi + 1}`;
         checkQuestion(q, (msg) => errors.push(`${at}: ${msg}`));
+        checkId('question', q.id, at);
         if (isText(q.prompt)) {
           const key = `${q.type}:${normalize(q.prompt)}`;
           if (seen.has(key)) errors.push(`${at}: 중복 문제 (${seen.get(key)}와 같음)`);
@@ -79,18 +97,22 @@ function checkSeedDir(dir) {
 const assert = require('node:assert');
 const os = require('node:os');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'seed-'));
-const q = (type, prompt, answer, extra) => ({ type, prompt, answer, explanation: '해설', choices: null, ...extra });
-fs.writeFileSync(path.join(tmp, 'bad.json'), JSON.stringify({ unit: { title: 'u', topic: 't' }, lessons: [{ title: 'l', questions: [
+let n = 0;
+const q = (type, prompt, answer, extra) => ({ id: `u9-l1-q${++n}`, type, prompt, answer, explanation: '해설', choices: null, ...extra });
+fs.writeFileSync(path.join(tmp, 'version.json'), '{ "version": "1" }');
+fs.writeFileSync(path.join(tmp, 'bad.json'), JSON.stringify({ unit: { id: 'unit9', title: 'u', topic: 't' }, lessons: [{ id: 'u9-l1', title: 'l', questions: [
   q('meaning', 'major', '전공', { choices: ['과제', '학기'] }),
   q('word_order', '만나서 반가워요.', 'Nice to meet you', { choices: ['Nice', 'to', 'meet'] }),
   q('fill_blank', 'I ___ from ___.', 'am', { choices: ['am', 'is'] }),
   q('dictation', 'Hello.', 'Hello'),
   q('translate', '안녕', 'Hi.', { accepted_answers: ['Hello.'] }),
   q('meaning', 'Major!', '전공', { choices: ['전공', '과제'] }),
+  { ...q('meaning', 'minor', '부전공', { choices: ['부전공', '전공'] }), id: 'u9-l1-q1' },
 ] }] }));
 fs.writeFileSync(path.join(tmp, 'broken.json'), '{ not json');
 const found = checkSeedDir(tmp).join('\n');
-for (const expected of ['JSON 형식 오류', '문제가 8개가 아님', '"전공"이 보기에 없음', '단어 블록', '빈칸(___)', 'prompt와 answer가 같아야', 'accepted_answers가 3개 미만 (1개)', '중복 문제']) {
+for (const expected of ['JSON 형식 오류', '문제가 8개가 아님', '"전공"이 보기에 없음', '단어 블록', '빈칸(___)', 'prompt와 answer가 같아야', 'accepted_answers가 3개 미만 (1개)', '중복 문제',
+  'version은 1 이상의 정수', 'id 형식 오류 "unit9"', 'id u9-l1-q1가']) {
   assert(found.includes(expected), `checker missed: ${expected}\n${found}`);
 }
 

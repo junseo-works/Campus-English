@@ -1,0 +1,442 @@
+{
+  "unit": {
+    "id": "u2",
+    "title": "수업 시간 영어",
+    "topic": "강의실에서 쓰는 영어"
+  },
+  "lessons": [
+    {
+      "id": "u2-l1",
+      "title": "강의계획서와 출석·성적 기준",
+      "questions": [
+        {
+          "id": "u2-l1-q1",
+          "type": "meaning",
+          "prompt": "syllabus",
+          "choices": [
+            "강의계획서",
+            "출석부",
+            "시간표",
+            "성적표"
+          ],
+          "answer": "강의계획서",
+          "explanation": "syllabus는 수업 목표, 일정, 성적 기준이 적힌 강의계획서예요."
+        },
+        {
+          "id": "u2-l1-q2",
+          "type": "meaning",
+          "prompt": "attendance",
+          "choices": [
+            "출석",
+            "과제",
+            "시험",
+            "학점"
+          ],
+          "answer": "출석",
+          "explanation": "attendance는 '출석'이에요. take attendance는 '출석을 부르다'예요."
+        },
+        {
+          "id": "u2-l1-q3",
+          "type": "word_order",
+          "prompt": "출석은 성적에 포함돼요.",
+          "choices": [
+            "part",
+            "the",
+            "Attendance",
+            "of",
+            "is",
+            "grade"
+          ],
+          "answer": "Attendance is part of the grade",
+          "explanation": "part of ~는 '~의 일부'예요. 출석이 성적의 일부라는 뜻이에요."
+        },
+        {
+          "id": "u2-l1-q4",
+          "type": "word_order",
+          "prompt": "강의계획서는 온라인에 있어요.",
+          "choices": [
+            "online",
+            "The",
+            "is",
+            "syllabus"
+          ],
+          "answer": "The syllabus is online",
+          "explanation": "online은 '온라인에'라는 뜻으로 be동사 뒤에 바로 와요."
+        },
+        {
+          "id": "u2-l1-q5",
+          "type": "fill_blank",
+          "prompt": "You will lose points if you are ___ for class.",
+          "choices": [
+            "late",
+            "early",
+            "free",
+            "ready"
+          ],
+          "answer": "late",
+          "explanation": "be late for class는 '수업에 늦다'예요. 지각하면 점수가 깎인다는 뜻이에요."
+        },
+        {
+          "id": "u2-l1-q6",
+          "type": "fill_blank",
+          "prompt": "The midterm exam is ___ October.",
+          "choices": [
+            "in",
+            "on",
+            "at",
+            "to"
+          ],
+          "answer": "in",
+          "explanation": "달 이름 앞에는 in을 써요. 날짜 앞에는 on을 써요."
+        },
+        {
+          "id": "u2-l1-q7",
+          "type": "dictation",
+          "prompt": "Please check the syllabus before class.",
+          "choices": null,
+          "answer": "Please check the syllabus before class.",
+          "explanation": "before class는 '수업 전에'예요. class 앞에 the를 붙이지 않아요."
+        },
+        {
+          "id": "u2-l1-q8",
+          "type": "translate",
+          "prompt": "결석하면 어떻게 되나요?",
+          "choices": null,
+          "answer": "What happens if I miss a class?",
+          "accepted_answers": [
+            "What happens if I miss class?",
+            "What happens if I am absent?",
+            "What happens if I'm absent?",
+            "What happens if I skip a class?"
+          ],
+          "explanation": "'결석하다'는 miss a class 또는 be absent예요. '어떻게 되나요?'는 What happens ~?로 말해요."
+        }
+      ]
+    },
+    {
+      "id": "u2-l2",
+      "title": "수업 중 질문하고 다시 묻기",
+      "questions": [
+        {
+          "id": "u2-l2-q1",
+          "type": "meaning",
+          "prompt": "repeat",
+          "choices": [
+            "반복하다",
+            "설명하다",
+            "요약하다",
+            "대답하다"
+          ],
+          "answer": "반복하다",
+          "explanation": "repeat은 '반복하다'예요. Could you repeat that?은 다시 말해 달라는 공손한 표현이에요."
+        },
+        {
+          "id": "u2-l2-q2",
+          "type": "meaning",
+          "prompt": "explain",
+          "choices": [
+            "설명하다",
+            "질문하다",
+            "번역하다",
+            "발표하다"
+          ],
+          "answer": "설명하다",
+          "explanation": "explain은 '설명하다'예요. explain 뒤에 설명할 내용이 와요."
+        },
+        {
+          "id": "u2-l2-q3",
+          "type": "word_order",
+          "prompt": "좀 더 천천히 말씀해 주시겠어요?",
+          "choices": [
+            "more",
+            "Could",
+            "slowly",
+            "you",
+            "speak"
+          ],
+          "answer": "Could you speak more slowly",
+          "explanation": "Could you ~?는 공손하게 부탁하는 표현이에요. more slowly는 '더 천천히'예요."
+        },
+        {
+          "id": "u2-l2-q4",
+          "type": "word_order",
+          "prompt": "그게 무슨 뜻인가요?",
+          "choices": [
+            "mean",
+            "What",
+            "that",
+            "does"
+          ],
+          "answer": "What does that mean",
+          "explanation": "뜻을 물을 때는 What does ~ mean?이에요. mean 앞에 does가 있어서 means가 아니라 mean을 써요."
+        },
+        {
+          "id": "u2-l2-q5",
+          "type": "fill_blank",
+          "prompt": "Could you explain that ___?",
+          "choices": [
+            "again",
+            "before",
+            "ago",
+            "yet"
+          ],
+          "answer": "again",
+          "explanation": "again은 '다시'예요. 설명을 한 번 더 듣고 싶을 때 써요."
+        },
+        {
+          "id": "u2-l2-q6",
+          "type": "fill_blank",
+          "prompt": "Sorry, I didn't ___ that.",
+          "choices": [
+            "catch",
+            "take",
+            "hold",
+            "keep"
+          ],
+          "answer": "catch",
+          "explanation": "catch에는 '알아듣다'라는 뜻도 있어요. I didn't catch that은 잘 못 들었다는 말이에요."
+        },
+        {
+          "id": "u2-l2-q7",
+          "type": "dictation",
+          "prompt": "Can you give me an example?",
+          "choices": null,
+          "answer": "Can you give me an example?",
+          "explanation": "example은 '예시'예요. 모음으로 시작해서 a가 아니라 an을 써요."
+        },
+        {
+          "id": "u2-l2-q8",
+          "type": "translate",
+          "prompt": "질문이 하나 있어요.",
+          "choices": null,
+          "answer": "I have a question.",
+          "accepted_answers": [
+            "I've got a question.",
+            "I have one question.",
+            "I have a quick question.",
+            "I've got one question."
+          ],
+          "explanation": "'질문이 있다'는 have a question이에요. 짧은 질문이면 a quick question이라고도 해요."
+        }
+      ]
+    },
+    {
+      "id": "u2-l3",
+      "title": "조별 과제 역할 나누기",
+      "questions": [
+        {
+          "id": "u2-l3-q1",
+          "type": "meaning",
+          "prompt": "group project",
+          "choices": [
+            "조별 과제",
+            "개인 과제",
+            "기말고사",
+            "동아리 활동"
+          ],
+          "answer": "조별 과제",
+          "explanation": "group project는 여러 명이 함께 하는 조별 과제예요. team project라고도 해요."
+        },
+        {
+          "id": "u2-l3-q2",
+          "type": "meaning",
+          "prompt": "deadline",
+          "choices": [
+            "마감일",
+            "시작일",
+            "휴일",
+            "시험일"
+          ],
+          "answer": "마감일",
+          "explanation": "deadline은 '마감일, 마감 시간'이에요. meet the deadline은 마감을 지킨다는 뜻이에요."
+        },
+        {
+          "id": "u2-l3-q3",
+          "type": "word_order",
+          "prompt": "제가 자료 조사를 할게요.",
+          "choices": [
+            "research",
+            "I",
+            "the",
+            "do",
+            "will"
+          ],
+          "answer": "I will do the research",
+          "explanation": "'~할게요'처럼 그 자리에서 정한 일은 I will ~로 말해요. do research는 '조사하다'예요."
+        },
+        {
+          "id": "u2-l3-q4",
+          "type": "word_order",
+          "prompt": "누가 발표를 할 건가요?",
+          "choices": [
+            "presentation",
+            "Who",
+            "give",
+            "will",
+            "the"
+          ],
+          "answer": "Who will give the presentation",
+          "explanation": "'발표하다'는 give a presentation이에요. Who가 주어라서 바로 will이 와요."
+        },
+        {
+          "id": "u2-l3-q5",
+          "type": "fill_blank",
+          "prompt": "Let's divide the work ___ four parts.",
+          "choices": [
+            "into",
+            "onto",
+            "with",
+            "from"
+          ],
+          "answer": "into",
+          "explanation": "divide A into B는 'A를 B로 나누다'예요."
+        },
+        {
+          "id": "u2-l3-q6",
+          "type": "fill_blank",
+          "prompt": "Can you send me the file ___ email?",
+          "choices": [
+            "by",
+            "in",
+            "at",
+            "on"
+          ],
+          "answer": "by",
+          "explanation": "전달 방법을 말할 때는 by를 써요. by email은 '이메일로'예요."
+        },
+        {
+          "id": "u2-l3-q7",
+          "type": "dictation",
+          "prompt": "Let's make a group chat.",
+          "choices": null,
+          "answer": "Let's make a group chat.",
+          "explanation": "group chat은 단체 대화방이에요. Let's ~는 '~하자'라는 제안이에요."
+        },
+        {
+          "id": "u2-l3-q8",
+          "type": "translate",
+          "prompt": "제가 슬라이드를 만들게요.",
+          "choices": null,
+          "answer": "I will make the slides.",
+          "accepted_answers": [
+            "I'll make the slides.",
+            "I'll do the slides.",
+            "I will do the slides.",
+            "I can make the slides."
+          ],
+          "explanation": "그 자리에서 맡겠다고 할 때 I'll ~을 써요. 발표 자료 여러 장은 slides로 복수형을 써요."
+        }
+      ]
+    },
+    {
+      "id": "u2-l4",
+      "title": "과제 마감과 제출 방법",
+      "questions": [
+        {
+          "id": "u2-l4-q1",
+          "type": "meaning",
+          "prompt": "submit",
+          "choices": [
+            "제출하다",
+            "수정하다",
+            "인쇄하다",
+            "삭제하다"
+          ],
+          "answer": "제출하다",
+          "explanation": "submit은 '제출하다'예요. hand in도 같은 뜻으로 자주 써요."
+        },
+        {
+          "id": "u2-l4-q2",
+          "type": "meaning",
+          "prompt": "extension",
+          "choices": [
+            "기한 연장",
+            "추가 점수",
+            "휴강",
+            "재시험"
+          ],
+          "answer": "기한 연장",
+          "explanation": "extension은 마감 기한을 늘려 주는 '연장'이에요. ask for an extension은 연장을 요청한다는 뜻이에요."
+        },
+        {
+          "id": "u2-l4-q3",
+          "type": "word_order",
+          "prompt": "과제는 금요일까지예요.",
+          "choices": [
+            "due",
+            "The",
+            "Friday",
+            "is",
+            "assignment",
+            "on"
+          ],
+          "answer": "The assignment is due on Friday",
+          "explanation": "due는 '~까지 내야 하는'이에요. 요일 앞에는 on을 써요."
+        },
+        {
+          "id": "u2-l4-q4",
+          "type": "word_order",
+          "prompt": "온라인으로 제출해도 되나요?",
+          "choices": [
+            "it",
+            "Can",
+            "online",
+            "submit",
+            "I"
+          ],
+          "answer": "Can I submit it online",
+          "explanation": "submit 바로 뒤에 제출할 것(it)이 오고, online은 맨 뒤에 와요."
+        },
+        {
+          "id": "u2-l4-q5",
+          "type": "fill_blank",
+          "prompt": "Please upload your essay ___ midnight.",
+          "choices": [
+            "by",
+            "until",
+            "since",
+            "for"
+          ],
+          "answer": "by",
+          "explanation": "by는 '~까지(그 전에 끝내기)'예요. until은 '~까지 계속'이라서 마감에는 by를 써요."
+        },
+        {
+          "id": "u2-l4-q6",
+          "type": "fill_blank",
+          "prompt": "Can I get an ___ on the assignment?",
+          "choices": [
+            "extension",
+            "extend",
+            "extensive",
+            "extended"
+          ],
+          "answer": "extension",
+          "explanation": "an 뒤에는 명사가 와야 해요. extend는 동사, extensive와 extended는 형용사예요."
+        },
+        {
+          "id": "u2-l4-q7",
+          "type": "dictation",
+          "prompt": "Late work will not be accepted.",
+          "choices": null,
+          "answer": "Late work will not be accepted.",
+          "explanation": "late work는 마감 뒤에 낸 과제예요. be accepted는 '받아들여지다'라는 뜻이에요."
+        },
+        {
+          "id": "u2-l4-q8",
+          "type": "translate",
+          "prompt": "과제를 다시 제출해도 되나요?",
+          "choices": null,
+          "answer": "Can I resubmit the assignment?",
+          "accepted_answers": [
+            "Can I submit the assignment again?",
+            "May I submit the assignment again?",
+            "May I resubmit the assignment?",
+            "Can I submit my assignment again?",
+            "Can I resubmit my assignment?"
+          ],
+          "explanation": "resubmit은 '다시 제출하다'예요. submit ~ again이라고 해도 같은 뜻이에요."
+        }
+      ]
+    }
+  ]
+}

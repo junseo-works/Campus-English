@@ -5,12 +5,12 @@
 Windows용과 macOS용은 각자 그 운영체제에서 빌드한다. 설정은 `.github/workflows/build.yml`에 있다.
 
 1. GitHub 저장소 → **Actions** → **build** → **Run workflow**. 코드를 push해도 빌드는 돌지 않고, 이 버튼을 눌렀을 때만 돈다.
-2. 10분쯤 지나 실행 기록을 열고, 아래 **Artifacts**에서 내려받는다. 비공개 저장소라 GitHub에 로그인해야 받을 수 있고, 14일 뒤 지워진다.
+2. 10분쯤 지나 실행 기록을 열고, 아래 **Artifacts**에서 내려받는다. GitHub에 로그인해야 받을 수 있고, 14일 뒤 지워진다.
    - `campus-english-windows-latest` → `CampusEnglish-1.0.0-portable.exe`
    - `campus-english-macos-latest` → `CampusEnglish-1.0.0-mac-arm64.dmg`(M1 이후 맥), `-mac-x64.dmg`(인텔 맥)
 3. 빌드 전에 `npm test`가 먼저 돈다. 테스트가 실패하면 실행 파일을 만들지 않는다.
 
-비공개 저장소의 Actions 무료 시간은 한 달 2,000분이다. 다만 Windows는 1분을 2분으로, macOS는 10분으로 센다. 한 번 빌드하면 대략 100~150분이 차감되니 필요할 때만 돌린다.
+공개 저장소라 Actions 빌드는 무료다. 한 번 빌드하는 데 5분쯤 걸린다.
 
 ## 2. 실행
 

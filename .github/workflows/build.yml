@@ -25,6 +25,9 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # SQLite 'localtime' on Windows follows the system time zone, not TZ; match a Korean laptop.
+      - if: runner.os == 'Windows'
+        run: tzutil /s "Korea Standard Time"
       # The test script sets env vars the Unix way; on Windows npm would run it in cmd, so point npm at Git Bash.
       - run: npm test ${{ runner.os == 'Windows' && '--script-shell="C:/Program Files/Git/bin/bash.exe"' || '' }}
         shell: bash

@@ -4,7 +4,7 @@
 
 Windows용과 macOS용은 각자 그 운영체제에서 빌드한다. 설정은 `.github/workflows/build.yml`에 있다.
 
-1. GitHub 저장소 → **Actions** → **build** → **Run workflow**. `v1.0.0`처럼 `v`로 시작하는 태그를 push해도 빌드가 돈다.
+1. GitHub 저장소 → **Actions** → **build** → **Run workflow**. 코드를 push해도 빌드는 돌지 않고, 이 버튼을 눌렀을 때만 돈다.
 2. 10분쯤 지나 실행 기록을 열고, 아래 **Artifacts**에서 내려받는다. 비공개 저장소라 GitHub에 로그인해야 받을 수 있고, 14일 뒤 지워진다.
    - `campus-english-windows-latest` → `CampusEnglish-1.0.0-portable.exe`
    - `campus-english-macos-latest` → `CampusEnglish-1.0.0-mac-arm64.dmg`(M1 이후 맥), `-mac-x64.dmg`(인텔 맥)

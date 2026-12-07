@@ -1,11 +1,9 @@
 # Builds the Windows portable .exe and the macOS .dmg on their own OS (native better-sqlite3 per platform).
-# Run: GitHub → Actions → build → Run workflow. Files appear under the run's "Artifacts".
+# Runs only by hand: GitHub → Actions → build → Run workflow. Files appear under the run's "Artifacts".
 name: build
 
 on:
   workflow_dispatch:
-  push:
-    tags: ['v*']
 
 jobs:
   build:

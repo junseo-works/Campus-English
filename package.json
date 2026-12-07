@@ -4,7 +4,7 @@
   "description": "대학생을 위한 게임형 AI 영어 학습 앱",
   "main": "main.js",
   "scripts": {
-    "test": "TZ=Asia/Seoul ELECTRON_RUN_AS_NODE=1 electron test/schema.check.js",
+    "test": "TZ=Asia/Seoul ELECTRON_RUN_AS_NODE=1 electron test/run.js",
     "start": "electron ."
   },
   "keywords": [],

@@ -1,0 +1,49 @@
+{
+  "unit": { "title": "캠퍼스 첫걸음", "topic": "대학 캠퍼스 생활" },
+  "lessons": [
+    {
+      "title": "첫 수업 자기소개",
+      "questions": [
+        { "type": "meaning", "prompt": "major", "choices": ["전공", "과제", "학기", "강의실"], "answer": "전공",
+          "explanation": "major는 대학에서의 '전공'이에요. I'm majoring in ~(~을 전공하고 있어요)처럼 동사로도 써요." },
+        { "type": "meaning", "prompt": "freshman", "choices": ["1학년 학생", "졸업생", "교수", "조교"], "answer": "1학년 학생",
+          "explanation": "freshman은 대학 1학년 학생이에요. 2학년은 sophomore라고 해요." },
+        { "type": "word_order", "prompt": "저는 경영학을 전공하고 있어요.", "choices": ["in", "business", "I'm", "majoring"], "answer": "I'm majoring in business",
+          "explanation": "'~을 전공하다'는 major in ~이에요. 지금 하고 있는 일이라 I'm majoring으로 써요." },
+        { "type": "word_order", "prompt": "만나서 반가워요.", "choices": ["meet", "Nice", "you", "to"], "answer": "Nice to meet you",
+          "explanation": "처음 만난 사람에게 하는 인사예요. It's nice to meet you에서 It's를 줄인 말이에요." },
+        { "type": "fill_blank", "prompt": "My name ___ Minjun.", "choices": ["is", "am", "are", "be"], "answer": "is",
+          "explanation": "주어 My name은 3인칭 단수라서 be동사는 is를 써요." },
+        { "type": "fill_blank", "prompt": "I ___ from Busan.", "choices": ["am", "is", "are", "do"], "answer": "am",
+          "explanation": "주어가 I일 때 be동사는 am이에요. be from ~은 '~ 출신이다'라는 뜻이에요." },
+        { "type": "dictation", "prompt": "I am a first-year student.", "choices": null, "answer": "I am a first-year student.",
+          "explanation": "first-year student는 1학년 학생이라는 뜻으로 freshman과 같아요." },
+        { "type": "translate", "prompt": "제 취미는 축구예요.", "choices": null, "answer": "My hobby is playing soccer.",
+          "accepted_answers": ["My hobby is soccer.", "My hobby is football.", "My hobby is playing football."],
+          "explanation": "'제 취미는 ~예요'는 My hobby is ~로 말해요. My hobby is soccer.도 맞아요." }
+      ]
+    },
+    {
+      "title": "건물 찾기와 교수님께 질문하기",
+      "questions": [
+        { "type": "meaning", "prompt": "library", "choices": ["도서관", "기숙사", "학생 식당", "체육관"], "answer": "도서관",
+          "explanation": "library는 도서관이에요. 기숙사는 dormitory(dorm), 학생 식당은 cafeteria예요." },
+        { "type": "meaning", "prompt": "office hours", "choices": ["교수님 면담 시간", "수업 시간", "시험 기간", "점심 시간"], "answer": "교수님 면담 시간",
+          "explanation": "office hours는 교수님이 연구실에서 학생 질문을 받는 시간이에요." },
+        { "type": "word_order", "prompt": "도서관이 어디에 있나요?", "choices": ["the", "Where", "library", "is"], "answer": "Where is the library",
+          "explanation": "위치를 물을 때는 Where is + 장소?로 말해요." },
+        { "type": "word_order", "prompt": "질문 하나 해도 될까요?", "choices": ["ask", "Can", "question", "I", "a"], "answer": "Can I ask a question",
+          "explanation": "허락을 구할 때는 Can I ~?를 써요. 더 공손하게는 May I ~?라고 해요." },
+        { "type": "fill_blank", "prompt": "The cafeteria is ___ to the library.", "choices": ["next", "in", "on", "at"], "answer": "next",
+          "explanation": "next to ~는 '~ 바로 옆에'라는 뜻이에요." },
+        { "type": "fill_blank", "prompt": "Could you ___ that again, please?", "choices": ["say", "tell", "talk", "speak"], "answer": "say",
+          "explanation": "말한 내용을 다시 해 달라고 할 때는 say that again이에요. tell은 tell me처럼 듣는 사람이 와야 해요." },
+        { "type": "dictation", "prompt": "Go straight and turn left.", "choices": null, "answer": "Go straight and turn left.",
+          "explanation": "길을 알려줄 때 자주 쓰는 표현이에요. turn right는 오른쪽으로 돌라는 뜻이에요." },
+        { "type": "translate", "prompt": "과제 마감일이 언제예요?", "choices": null, "answer": "When is the assignment due?",
+          "accepted_answers": ["When's the assignment due?", "When is the homework due?", "When is the deadline for the assignment?", "When is the assignment deadline?"],
+          "explanation": "due는 '~까지 내야 하는'이라는 뜻이에요. When is the deadline for the assignment?도 맞아요." }
+      ]
+    }
+  ]
+}

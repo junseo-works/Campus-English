@@ -1,0 +1,47 @@
+/* Placeholder look until the screen mockups are done. */
+:root {
+  --ink: #1f2933;
+  --muted: #616e7c;
+  --line: #d9e2ec;
+  --accent: #2563eb;
+  --right: #15803d;
+  --wrong: #b91c1c;
+  font-family: -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: var(--ink);
+}
+
+body { margin: 0; }
+#app { display: flex; gap: 32px; max-width: 960px; margin: 0 auto; padding: 32px; }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Home */
+.path { flex: 1; }
+.lessons { list-style: none; padding: 0; display: grid; gap: 12px; }
+.lesson { display: flex; gap: 12px; align-items: center; width: 100%; padding: 16px; border: 2px solid var(--line); border-radius: 12px; background: #fff; text-align: left; }
+.lesson.done { border-color: var(--right); }
+.mark { width: 1.5em; text-align: center; }
+.today { width: 240px; padding: 16px; border: 2px solid var(--line); border-radius: 12px; align-self: flex-start; }
+.stat { font-weight: 700; }
+progress { width: 100%; height: 12px; }
+
+/* Lesson */
+.lesson-screen, .result { flex: 1; display: flex; flex-direction: column; gap: 20px; max-width: 640px; margin: 0 auto; }
+.lesson-top { display: flex; gap: 12px; align-items: center; }
+.ghost { border: none; background: none; font-size: 1.25rem; color: var(--muted); }
+.prompt { font-size: 1.5rem; font-weight: 700; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.choice, .block, .speak { padding: 12px 16px; border: 2px solid var(--line); border-radius: 10px; background: #fff; }
+.choice[aria-pressed="true"] { border-color: var(--accent); background: #eff6ff; }
+.blocks { display: flex; flex-wrap: wrap; gap: 8px; min-height: 52px; padding: 8px 0; }
+.answer-line { border-bottom: 2px solid var(--line); }
+.speak { align-self: flex-start; }
+.text-answer { width: 100%; box-sizing: border-box; padding: 12px; font: inherit; font-size: 1.125rem; border: 2px solid var(--line); border-radius: 10px; }
+.feedback:empty { display: none; }
+.feedback { padding: 16px; border-radius: 10px; }
+.feedback.right { background: #f0fdf4; color: var(--right); }
+.feedback.wrong { background: #fef2f2; color: var(--wrong); }
+.feedback p { color: var(--ink); margin: 8px 0 0; }
+.primary { padding: 14px; border: none; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 700; }
+.retry { margin: 0; color: var(--wrong); font-weight: 700; }

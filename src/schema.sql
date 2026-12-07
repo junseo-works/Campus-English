@@ -30,7 +30,8 @@ CREATE TABLE questions (
   type        TEXT NOT NULL CHECK (type IN ('meaning', 'word_order', 'fill_blank', 'dictation', 'translate')),
   prompt      TEXT NOT NULL,
   choices     TEXT CHECK (choices IS NULL OR json_valid(choices)), -- JSON array
-  answer      TEXT NOT NULL,
+  answer      TEXT NOT NULL, -- shown to the user as the model answer
+  accepted_answers TEXT CHECK (accepted_answers IS NULL OR json_valid(accepted_answers)), -- other correct answers, JSON array
   explanation TEXT,
   reported    INTEGER NOT NULL DEFAULT 0 CHECK (reported IN (0, 1))
 );
